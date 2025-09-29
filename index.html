@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a la Computación Paralela</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Título -->
+        <section class="slide active" id="slide-1">
+            <div class="slide-content">
+                <div class="title-container">
+                    <div class="title-icon-group">
+                        <i class="fas fa-microchip title-icon-main"></i>
+                        <i class="fas fa-network-wired title-icon-secondary"></i>
+                        <i class="fas fa-bolt title-icon-accent"></i>
+                    </div>
+                    <h1 class="main-title">Introducción a la Computación Paralela</h1>
+                    <h2 class="subtitle">Conceptos Fundamentales y Aplicaciones Prácticas</h2>
+                    <div class="title-divider"></div>
+                    <div class="author-info">
+                        <div class="author-badge">
+                            <i class="fas fa-book"></i>
+                            <span>Basado en el Capítulo 1 de J. Aguilar y E. Leiss</span>
+                        </div>
+                        <div class="course-badge">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Computación Paralela - Nivel Universitario</span>
+                        </div>
+                    </div>
+                    <div class="learning-objectives">
+                        <h3><i class="fas fa-target"></i> Objetivos de Aprendizaje</h3>
+                        <div class="objectives-grid">
+                            <div class="objective-item">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Comprender conceptos fundamentales</span>
+                            </div>
+                            <div class="objective-item">
+                                <i class="fas fa-cogs"></i>
+                                <span>Aplicar técnicas de paralelización</span>
+                            </div>
+                            <div class="objective-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Evaluar rendimiento y eficiencia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Definición y Motivación -->
+        <section class="slide" id="slide-2">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h1><i class="fas fa-question-circle"></i> ¿Qué es la Computación Paralela?</h1>
+                </div>
+                
+                <div class="definition-section">
+                    <div class="definition-box enhanced">
+                        <div class="definition-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="definition-content">
+                            <h3>Definición</h3>
+                            <p class="definition">La computación paralela es el <strong>uso simultáneo de múltiples recursos computacionales</strong> para resolver un problema computacional de manera más eficiente.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="key-concept">
+                        <i class="fas fa-key"></i>
+                        <span><strong>Concepto clave:</strong> Dividir para conquistar - descomponer problemas grandes en tareas más pequeñas que se ejecutan simultáneamente.</span>
+                    </div>
+                </div>
+
+                <div class="motivation-section">
+                    <h2><i class="fas fa-rocket"></i> ¿Por qué es importante?</h2>
+                    <div class="motivation-grid enhanced">
+                        <div class="motivation-item speed">
+                            <div class="motivation-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <h3>Velocidad</h3>
+                            <p>Reducir el tiempo de ejecución de programas complejos</p>
+                            <div class="benefit-metric">
+                                <span class="metric-value">10-100x</span>
+                                <span class="metric-label">más rápido</span>
+                            </div>
+                        </div>
+                        <div class="motivation-item scalability">
+                            <div class="motivation-icon">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                            </div>
+                            <h3>Escalabilidad</h3>
+                            <p>Manejar problemas de mayor tamaño y complejidad</p>
+                            <div class="benefit-metric">
+                                <span class="metric-value">1000x</span>
+                                <span class="metric-label">más datos</span>
+                            </div>
+                        </div>
+                        <div class="motivation-item efficiency">
+                            <div class="motivation-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Eficiencia</h3>
+                            <p>Mejor relación precio-rendimiento que sistemas secuenciales</p>
+                            <div class="benefit-metric">
+                                <span class="metric-value">50%</span>
+                                <span class="metric-label">menos costo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Historia del Procesamiento -->
+        <section class="slide" id="slide-3">
+            <div class="slide-content">
+                <h1>Evolución del Procesamiento</h1>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1940s-1950s</div>
+                        <div class="timeline-content">
+                            <h3>Computadoras Secuenciales</h3>
+                            <p>Una instrucción a la vez, modelo von Neumann</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1960s-1970s</div>
+                        <div class="timeline-content">
+                            <h3>Multiprogramación</h3>
+                            <p>Múltiples programas en un solo procesador</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1980s-1990s</div>
+                        <div class="timeline-content">
+                            <h3>Multiprocesamiento</h3>
+                            <p>Múltiples procesadores en un sistema</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2000s-Presente</div>
+                        <div class="timeline-content">
+                            <h3>Era del Paralelismo</h3>
+                            <p>Procesadores multinúcleo, GPU, computación distribuida</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Modelos de Procesamiento -->
+        <section class="slide" id="slide-4">
+            <div class="slide-content">
+                <h1>Modelos de Procesamiento</h1>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <div class="model-icon">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <h3>Secuencial</h3>
+                        <p>Una tarea a la vez, ejecución lineal</p>
+                        <div class="model-diagram">
+                            <div class="task-box">T1</div>
+                            <div class="arrow">→</div>
+                            <div class="task-box">T2</div>
+                            <div class="arrow">→</div>
+                            <div class="task-box">T3</div>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Multiprogramación</h3>
+                        <p>Múltiples programas, un procesador</p>
+                        <div class="model-diagram">
+                            <div class="processor-box">
+                                <div class="program">P1</div>
+                                <div class="program">P2</div>
+                                <div class="program">P3</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>Multiprocesamiento</h3>
+                        <p>Múltiples procesadores, memoria compartida</p>
+                        <div class="model-diagram">
+                            <div class="cpu-box">CPU1</div>
+                            <div class="cpu-box">CPU2</div>
+                            <div class="memory-box">Memoria</div>
+                        </div>
+                    </div>
+                    <div class="model-card highlight">
+                        <div class="model-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3>Paralelo</h3>
+                        <p>Ejecución simultánea de tareas</p>
+                        <div class="model-diagram">
+                            <div class="parallel-tasks">
+                                <div class="task-box">T1</div>
+                                <div class="task-box">T2</div>
+                                <div class="task-box">T3</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Clasificación de Flynn -->
+        <section class="slide" id="slide-5">
+            <div class="slide-content">
+                <h1>Clasificación de Flynn</h1>
+                <p class="intro-text">Taxonomía basada en flujos de instrucciones y datos</p>
+                <div class="flynn-grid">
+                    <div class="flynn-item">
+                        <h3>SISD</h3>
+                        <p>Single Instruction, Single Data</p>
+                        <div class="flynn-diagram">
+                            <svg width="100%" height="120" viewBox="0 0 200 120">
+                                <!-- Unidad de Control -->
+                                <rect x="20" y="20" width="60" height="25" fill="#667eea" rx="5"/>
+                                <text x="50" y="37" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Control</text>
+                                
+                                <!-- Procesador -->
+                                <rect x="20" y="60" width="60" height="25" fill="#38a169" rx="5"/>
+                                <text x="50" y="77" text-anchor="middle" fill="white" font-size="12" font-weight="bold">CPU</text>
+                                
+                                <!-- Memoria -->
+                                <rect x="120" y="40" width="60" height="40" fill="#e53e3e" rx="5"/>
+                                <text x="150" y="63" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Memoria</text>
+                                
+                                <!-- Conexiones -->
+                                <line x1="80" y1="32" x2="120" y2="50" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="80" y1="72" x2="120" y2="70" stroke="#4a5568" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flynn-item">
+                        <h3>SIMD</h3>
+                        <p>Single Instruction, Multiple Data</p>
+                        <div class="flynn-diagram">
+                            <svg width="100%" height="120" viewBox="0 0 250 120">
+                                <!-- Unidad de Control -->
+                                <rect x="90" y="10" width="70" height="25" fill="#667eea" rx="5"/>
+                                <text x="125" y="27" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Control</text>
+                                
+                                <!-- Procesadores -->
+                                <rect x="20" y="60" width="50" height="25" fill="#38a169" rx="5"/>
+                                <text x="45" y="77" text-anchor="middle" fill="white" font-size="10" font-weight="bold">CPU1</text>
+                                
+                                <rect x="100" y="60" width="50" height="25" fill="#38a169" rx="5"/>
+                                <text x="125" y="77" text-anchor="middle" fill="white" font-size="10" font-weight="bold">CPU2</text>
+                                
+                                <rect x="180" y="60" width="50" height="25" fill="#38a169" rx="5"/>
+                                <text x="205" y="77" text-anchor="middle" fill="white" font-size="10" font-weight="bold">CPU3</text>
+                                
+                                <!-- Datos -->
+                                <rect x="20" y="95" width="50" height="20" fill="#e53e3e" rx="3"/>
+                                <text x="45" y="107" text-anchor="middle" fill="white" font-size="10">D1</text>
+                                
+                                <rect x="100" y="95" width="50" height="20" fill="#e53e3e" rx="3"/>
+                                <text x="125" y="107" text-anchor="middle" fill="white" font-size="10">D2</text>
+                                
+                                <rect x="180" y="95" width="50" height="20" fill="#e53e3e" rx="3"/>
+                                <text x="205" y="107" text-anchor="middle" fill="white" font-size="10">D3</text>
+                                
+                                <!-- Conexiones -->
+                                <line x1="125" y1="35" x2="45" y2="60" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="125" y1="35" x2="125" y2="60" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="125" y1="35" x2="205" y2="60" stroke="#4a5568" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flynn-item">
+                        <h3>MISD</h3>
+                        <p>Multiple Instruction, Single Data</p>
+                        <div class="flynn-diagram">
+                            <svg width="100%" height="120" viewBox="0 0 250 120">
+                                <!-- Unidades de Control -->
+                                <rect x="20" y="10" width="50" height="20" fill="#667eea" rx="3"/>
+                                <text x="45" y="23" text-anchor="middle" fill="white" font-size="10" font-weight="bold">C1</text>
+                                
+                                <rect x="100" y="10" width="50" height="20" fill="#667eea" rx="3"/>
+                                <text x="125" y="23" text-anchor="middle" fill="white" font-size="10" font-weight="bold">C2</text>
+                                
+                                <rect x="180" y="10" width="50" height="20" fill="#667eea" rx="3"/>
+                                <text x="205" y="23" text-anchor="middle" fill="white" font-size="10" font-weight="bold">C3</text>
+                                
+                                <!-- Procesadores -->
+                                <rect x="20" y="50" width="50" height="25" fill="#38a169" rx="5"/>
+                                <text x="45" y="67" text-anchor="middle" fill="white" font-size="10" font-weight="bold">CPU1</text>
+                                
+                                <rect x="100" y="50" width="50" height="25" fill="#38a169" rx="5"/>
+                                <text x="125" y="67" text-anchor="middle" fill="white" font-size="10" font-weight="bold">CPU2</text>
+                                
+                                <rect x="180" y="50" width="50" height="25" fill="#38a169" rx="5"/>
+                                <text x="205" y="67" text-anchor="middle" fill="white" font-size="10" font-weight="bold">CPU3</text>
+                                
+                                <!-- Dato único -->
+                                <rect x="100" y="90" width="50" height="25" fill="#e53e3e" rx="5"/>
+                                <text x="125" y="107" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Data</text>
+                                
+                                <!-- Conexiones -->
+                                <line x1="45" y1="30" x2="45" y2="50" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="125" y1="30" x2="125" y2="50" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="205" y1="30" x2="205" y2="50" stroke="#4a5568" stroke-width="2"/>
+                                
+                                <line x1="125" y1="90" x2="45" y2="75" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="125" y1="90" x2="125" y2="75" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="125" y1="90" x2="205" y2="75" stroke="#4a5568" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flynn-item">
+                        <h3>MIMD</h3>
+                        <p>Multiple Instruction, Multiple Data</p>
+                        <div class="flynn-diagram">
+                            <svg width="100%" height="120" viewBox="0 0 200 120">
+                                <!-- Nodo 1 -->
+                                <g>
+                                    <rect x="20" y="20" width="70" height="35" fill="#f7fafc" stroke="#e2e8f0" stroke-width="2" rx="5"/>
+                                    <rect x="25" y="25" width="60" height="12" fill="#667eea" rx="2"/>
+                                    <text x="55" y="34" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Control1</text>
+                                    <rect x="25" y="40" width="60" height="12" fill="#38a169" rx="2"/>
+                                    <text x="55" y="49" text-anchor="middle" fill="white" font-size="10" font-weight="bold">CPU1+D1</text>
+                                </g>
+                                
+                                <!-- Nodo 2 -->
+                                <g>
+                                    <rect x="110" y="20" width="70" height="35" fill="#f7fafc" stroke="#e2e8f0" stroke-width="2" rx="5"/>
+                                    <rect x="115" y="25" width="60" height="12" fill="#667eea" rx="2"/>
+                                    <text x="145" y="34" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Control2</text>
+                                    <rect x="115" y="40" width="60" height="12" fill="#38a169" rx="2"/>
+                                    <text x="145" y="49" text-anchor="middle" fill="white" font-size="10" font-weight="bold">CPU2+D2</text>
+                                </g>
+                                
+                                <!-- Nodo 3 -->
+                                <g>
+                                    <rect x="65" y="70" width="70" height="35" fill="#f7fafc" stroke="#e2e8f0" stroke-width="2" rx="5"/>
+                                    <rect x="70" y="75" width="60" height="12" fill="#667eea" rx="2"/>
+                                    <text x="100" y="84" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Control3</text>
+                                    <rect x="70" y="90" width="60" height="12" fill="#38a169" rx="2"/>
+                                    <text x="100" y="99" text-anchor="middle" fill="white" font-size="10" font-weight="bold">CPU3+D3</text>
+                                </g>
+                                
+                                <!-- Conexiones -->
+                                <line x1="90" y1="37" x2="110" y2="37" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="55" y1="55" x2="100" y2="70" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="145" y1="55" x2="100" y2="70" stroke="#4a5568" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Aplicaciones -->
+        <section class="slide" id="slide-6">
+            <div class="slide-content">
+                <h1>Aplicaciones de la Computación Paralela</h1>
+                <div class="applications-grid">
+                    <div class="app-category">
+                        <div class="app-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3>Ciencias</h3>
+                        <ul>
+                            <li>Simulaciones climáticas</li>
+                            <li>Modelado molecular</li>
+                            <li>Astrofísica computacional</li>
+                            <li>Bioinformática</li>
+                        </ul>
+                    </div>
+                    <div class="app-category">
+                        <div class="app-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <h3>Ingeniería</h3>
+                        <ul>
+                            <li>Análisis de elementos finitos</li>
+                            <li>Dinámica de fluidos</li>
+                            <li>Diseño aeroespacial</li>
+                            <li>Simulación automotriz</li>
+                        </ul>
+                    </div>
+                    <div class="app-category">
+                        <div class="app-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Finanzas</h3>
+                        <ul>
+                            <li>Análisis de riesgo</li>
+                            <li>Trading algorítmico</li>
+                            <li>Modelos de Monte Carlo</li>
+                            <li>Optimización de portafolios</li>
+                        </ul>
+                    </div>
+                    <div class="app-category">
+                        <div class="app-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>IA y ML</h3>
+                        <ul>
+                            <li>Entrenamiento de redes neuronales</li>
+                            <li>Procesamiento de imágenes</li>
+                            <li>Reconocimiento de voz</li>
+                            <li>Análisis de big data</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Ventajas y Retos -->
+        <section class="slide" id="slide-7">
+            <div class="slide-content">
+                <h1>Ventajas y Retos</h1>
+                <div class="pros-cons-container">
+                    <div class="pros-section">
+                        <h2><i class="fas fa-thumbs-up"></i> Ventajas</h2>
+                        <div class="advantage-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <div>
+                                <h3>Mayor Rendimiento</h3>
+                                <p>Reducción significativa en tiempo de ejecución</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                            <div>
+                                <h3>Escalabilidad</h3>
+                                <p>Capacidad de manejar problemas más grandes</p>
+                            </div>
+                        </div>
+                        <div class="advantage-item">
+                            <i class="fas fa-coins"></i>
+                            <div>
+                                <h3>Eficiencia Económica</h3>
+                                <p>Mejor relación costo-beneficio a largo plazo</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cons-section">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Retos</h2>
+                        <div class="challenge-item">
+                            <i class="fas fa-code"></i>
+                            <div>
+                                <h3>Complejidad de Programación</h3>
+                                <p>Requiere nuevos paradigmas y técnicas</p>
+                            </div>
+                        </div>
+                        <div class="challenge-item">
+                            <i class="fas fa-sync-alt"></i>
+                            <div>
+                                <h3>Sincronización</h3>
+                                <p>Coordinación entre procesos paralelos</p>
+                            </div>
+                        </div>
+                        <div class="challenge-item">
+                            <i class="fas fa-bug"></i>
+                            <div>
+                                <h3>Depuración</h3>
+                                <p>Detección y corrección de errores complejos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Arquitecturas -->
+        <section class="slide" id="slide-8">
+            <div class="slide-content">
+                <h1>Arquitecturas Paralelas</h1>
+                <div class="architecture-showcase">
+                    <div class="arch-item">
+                        <h3>Memoria Compartida</h3>
+                        <div class="arch-diagram shared-memory">
+                    <svg width="100%" height="200" viewBox="0 0 400 200">
+                        <!-- CPUs -->
+                        <rect x="50" y="20" width="60" height="40" fill="#667eea" rx="5"/>
+                        <text x="80" y="45" text-anchor="middle" fill="white" font-weight="bold">CPU1</text>
+                        
+                        <rect x="130" y="20" width="60" height="40" fill="#667eea" rx="5"/>
+                        <text x="160" y="45" text-anchor="middle" fill="white" font-weight="bold">CPU2</text>
+                        
+                        <rect x="210" y="20" width="60" height="40" fill="#667eea" rx="5"/>
+                        <text x="240" y="45" text-anchor="middle" fill="white" font-weight="bold">CPU3</text>
+                        
+                        <rect x="290" y="20" width="60" height="40" fill="#667eea" rx="5"/>
+                        <text x="320" y="45" text-anchor="middle" fill="white" font-weight="bold">CPU4</text>
+                        
+                        <!-- Bus -->
+                        <rect x="30" y="90" width="340" height="20" fill="#e2e8f0" rx="10"/>
+                        <text x="200" y="105" text-anchor="middle" fill="#2d3748" font-weight="bold">Bus de Sistema</text>
+                        
+                        <!-- Conexiones -->
+                        <line x1="80" y1="60" x2="80" y2="90" stroke="#4a5568" stroke-width="2"/>
+                        <line x1="160" y1="60" x2="160" y2="90" stroke="#4a5568" stroke-width="2"/>
+                        <line x1="240" y1="60" x2="240" y2="90" stroke="#4a5568" stroke-width="2"/>
+                        <line x1="320" y1="60" x2="320" y2="90" stroke="#4a5568" stroke-width="2"/>
+                        
+                        <!-- Memoria -->
+                        <rect x="150" y="140" width="100" height="40" fill="#38a169" rx="5"/>
+                        <text x="200" y="165" text-anchor="middle" fill="white" font-weight="bold">Memoria</text>
+                        
+                        <!-- Conexión a memoria -->
+                        <line x1="200" y1="110" x2="200" y2="140" stroke="#4a5568" stroke-width="2"/>
+                    </svg>
+                </div>
+                        <p>Todos los procesadores acceden a la misma memoria</p>
+                    </div>
+                    <div class="arch-item">
+                        <h3>Memoria Distribuida</h3>
+                        <div class="arch-diagram distributed-memory">
+                            <svg width="100%" height="200" viewBox="0 0 400 200">
+                                <!-- Nodo 1 -->
+                                <g>
+                                    <rect x="30" y="30" width="80" height="50" fill="#f7fafc" stroke="#e2e8f0" stroke-width="2" rx="5"/>
+                                    <rect x="40" y="40" width="60" height="15" fill="#667eea" rx="3"/>
+                                    <text x="70" y="52" text-anchor="middle" fill="white" font-size="12" font-weight="bold">CPU1</text>
+                                    <rect x="40" y="60" width="60" height="15" fill="#38a169" rx="3"/>
+                                    <text x="70" y="72" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Mem1</text>
+                                </g>
+                                
+                                <!-- Nodo 2 -->
+                                <g>
+                                    <rect x="160" y="30" width="80" height="50" fill="#f7fafc" stroke="#e2e8f0" stroke-width="2" rx="5"/>
+                                    <rect x="170" y="40" width="60" height="15" fill="#667eea" rx="3"/>
+                                    <text x="200" y="52" text-anchor="middle" fill="white" font-size="12" font-weight="bold">CPU2</text>
+                                    <rect x="170" y="60" width="60" height="15" fill="#38a169" rx="3"/>
+                                    <text x="200" y="72" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Mem2</text>
+                                </g>
+                                
+                                <!-- Nodo 3 -->
+                                <g>
+                                    <rect x="290" y="30" width="80" height="50" fill="#f7fafc" stroke="#e2e8f0" stroke-width="2" rx="5"/>
+                                    <rect x="300" y="40" width="60" height="15" fill="#667eea" rx="3"/>
+                                    <text x="330" y="52" text-anchor="middle" fill="white" font-size="12" font-weight="bold">CPU3</text>
+                                    <rect x="300" y="60" width="60" height="15" fill="#38a169" rx="3"/>
+                                    <text x="330" y="72" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Mem3</text>
+                                </g>
+                                
+                                <!-- Red de interconexión -->
+                                <rect x="50" y="120" width="300" height="30" fill="#e2e8f0" rx="15"/>
+                                <text x="200" y="140" text-anchor="middle" fill="#2d3748" font-weight="bold">Red de Interconexión</text>
+                                
+                                <!-- Conexiones -->
+                                <line x1="70" y1="80" x2="70" y2="120" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="200" y1="80" x2="200" y2="120" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="330" y1="80" x2="330" y2="120" stroke="#4a5568" stroke-width="2"/>
+                                
+                                <!-- Flechas de comunicación -->
+                                <defs>
+                                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                        <polygon points="0 0, 10 3.5, 0 7" fill="#667eea"/>
+                                    </marker>
+                                </defs>
+                                
+                                <path d="M 110 135 Q 155 125 160 135" stroke="#667eea" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                                <path d="M 240 135 Q 265 125 290 135" stroke="#667eea" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                            </svg>
+                        </div>
+                        <p>Cada procesador tiene su propia memoria local</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Preguntas de Reflexión -->
+        <section class="slide" id="slide-9">
+            <div class="slide-content">
+                <h1>Preguntas de Reflexión</h1>
+                <div class="questions-container">
+                    <div class="question-card">
+                        <div class="question-number">1</div>
+                        <div class="question-content">
+                            <h3>Análisis Comparativo</h3>
+                            <p>¿Cuáles son las principales diferencias entre multiprogramación, multiprocesamiento y computación paralela? Proporciona ejemplos de cada uno.</p>
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-number">2</div>
+                        <div class="question-content">
+                            <h3>Aplicación Práctica</h3>
+                            <p>Identifica un problema de tu área de estudio que podría beneficiarse de la computación paralela. ¿Qué tipo de arquitectura sería más apropiada y por qué?</p>
+                        </div>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-number">3</div>
+                        <div class="question-content">
+                            <h3>Evaluación Crítica</h3>
+                            <p>¿En qué situaciones la computación paralela podría no ser la mejor solución? Discute los factores que influyen en esta decisión.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="discussion-prompt">
+                    <i class="fas fa-comments"></i>
+                    <p>Estas preguntas son ideales para discusión en clase o autoevaluación del aprendizaje</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 2: ARQUITECTURAS PARALELAS -->
+        
+        <!-- Slide 10: Introducción al Capítulo 2 -->
+        <section class="slide" id="slide-10">
+            <div class="slide-content">
+                <div class="chapter-header">
+                    <h1>Capítulo 2</h1>
+                    <h2>Arquitecturas Paralelas</h2>
+                </div>
+                <div class="chapter-overview">
+                    <div class="overview-item">
+                        <div class="overview-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>Tipos de Arquitecturas</h3>
+                        <p>Memoria compartida, distribuida e híbrida</p>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Niveles de Paralelismo</h3>
+                        <p>Bit, instrucción, datos y tareas</p>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Métricas de Rendimiento</h3>
+                        <p>Speedup, eficiencia y escalabilidad</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11: Arquitectura UMA -->
+        <section class="slide" id="slide-11">
+            <div class="slide-content">
+                <h1>Arquitectura UMA (Uniform Memory Access)</h1>
+                <div class="architecture-focus">
+                    <div class="arch-description">
+                        <h2>Características Principales</h2>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-clock"></i> <strong>Tiempo de acceso uniforme:</strong> Todos los procesadores acceden a la memoria en el mismo tiempo</li>
+                            <li><i class="fas fa-share-alt"></i> <strong>Memoria compartida:</strong> Un solo espacio de direcciones global</li>
+                            <li><i class="fas fa-road"></i> <strong>Bus único:</strong> Todos los procesadores comparten el mismo bus de sistema</li>
+                            <li><i class="fas fa-sync"></i> <strong>Coherencia automática:</strong> El hardware mantiene la consistencia de cache</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arch-diagram-large">
+                        <svg width="100%" height="280" viewBox="0 0 500 280">
+                            <!-- CPUs -->
+                            <rect x="60" y="40" width="80" height="50" fill="#667eea" rx="8"/>
+                            <text x="100" y="70" text-anchor="middle" fill="white" font-weight="bold" font-size="14">CPU 1</text>
+                            
+                            <rect x="160" y="40" width="80" height="50" fill="#667eea" rx="8"/>
+                            <text x="200" y="70" text-anchor="middle" fill="white" font-weight="bold" font-size="14">CPU 2</text>
+                            
+                            <rect x="260" y="40" width="80" height="50" fill="#667eea" rx="8"/>
+                            <text x="300" y="70" text-anchor="middle" fill="white" font-weight="bold" font-size="14">CPU 3</text>
+                            
+                            <rect x="360" y="40" width="80" height="50" fill="#667eea" rx="8"/>
+                            <text x="400" y="70" text-anchor="middle" fill="white" font-weight="bold" font-size="14">CPU 4</text>
+                            
+                            <!-- Caches -->
+                            <rect x="70" y="100" width="60" height="25" fill="#f6ad55" rx="5"/>
+                            <text x="100" y="117" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Cache</text>
+                            
+                            <rect x="170" y="100" width="60" height="25" fill="#f6ad55" rx="5"/>
+                            <text x="200" y="117" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Cache</text>
+                            
+                            <rect x="270" y="100" width="60" height="25" fill="#f6ad55" rx="5"/>
+                            <text x="300" y="117" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Cache</text>
+                            
+                            <rect x="370" y="100" width="60" height="25" fill="#f6ad55" rx="5"/>
+                            <text x="400" y="117" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Cache</text>
+                            
+                            <!-- Bus de Sistema -->
+                            <rect x="40" y="150" width="420" height="30" fill="#38a169" rx="15"/>
+                            <text x="250" y="170" text-anchor="middle" fill="white" font-weight="bold" font-size="16">Bus de Sistema Compartido</text>
+                            
+                            <!-- Conexiones CPU-Cache-Bus -->
+                            <line x1="100" y1="90" x2="100" y2="100" stroke="#4a5568" stroke-width="3"/>
+                            <line x1="200" y1="90" x2="200" y2="100" stroke="#4a5568" stroke-width="3"/>
+                            <line x1="300" y1="90" x2="300" y2="100" stroke="#4a5568" stroke-width="3"/>
+                            <line x1="400" y1="90" x2="400" y2="100" stroke="#4a5568" stroke-width="3"/>
+                            
+                            <line x1="100" y1="125" x2="100" y2="150" stroke="#4a5568" stroke-width="3"/>
+                            <line x1="200" y1="125" x2="200" y2="150" stroke="#4a5568" stroke-width="3"/>
+                            <line x1="300" y1="125" x2="300" y2="150" stroke="#4a5568" stroke-width="3"/>
+                            <line x1="400" y1="125" x2="400" y2="150" stroke="#4a5568" stroke-width="3"/>
+                            
+                            <!-- Memoria Principal -->
+                            <rect x="180" y="210" width="140" height="50" fill="#e53e3e" rx="8"/>
+                            <text x="250" y="240" text-anchor="middle" fill="white" font-weight="bold" font-size="16">Memoria Principal</text>
+                            <text x="250" y="255" text-anchor="middle" fill="white" font-size="12">Espacio Global</text>
+                            
+                            <!-- Conexión Bus-Memoria -->
+                            <line x1="250" y1="180" x2="250" y2="210" stroke="#4a5568" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="pros-cons-detailed">
+                        <div class="pros">
+                            <h3><i class="fas fa-thumbs-up"></i> Ventajas</h3>
+                            <ul>
+                                <li><strong>Programación simple:</strong> Modelo de memoria unificado</li>
+                                <li><strong>Comunicación rápida:</strong> Acceso directo a memoria compartida</li>
+                                <li><strong>Coherencia automática:</strong> Hardware gestiona la consistencia</li>
+                                <li><strong>Sincronización eficiente:</strong> Variables compartidas directas</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Limitaciones</h3>
+                            <ul>
+                                <li><strong>Escalabilidad limitada:</strong> Máximo 8-16 procesadores típicamente</li>
+                                <li><strong>Contención del bus:</strong> Cuello de botella en comunicación</li>
+                                <li><strong>Costo elevado:</strong> Hardware especializado y complejo</li>
+                                <li><strong>Ancho de banda limitado:</strong> Bus compartido entre todos los CPUs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11A: Arquitectura NUMA -->
+        <section class="slide" id="slide-11a">
+            <div class="slide-content">
+                <h1>Arquitectura NUMA (Non-Uniform Memory Access)</h1>
+                <div class="architecture-focus">
+                    <div class="arch-description">
+                        <h2>Características Principales</h2>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-layer-group"></i> <strong>Acceso no uniforme:</strong> Tiempo de acceso varía según la localidad</li>
+                            <li><i class="fas fa-network-wired"></i> <strong>Nodos interconectados:</strong> Cada nodo tiene memoria local</li>
+                            <li><i class="fas fa-tachometer-alt"></i> <strong>Acceso local rápido:</strong> Memoria local más rápida que remota</li>
+                            <li><i class="fas fa-expand-arrows-alt"></i> <strong>Mejor escalabilidad:</strong> Puede soportar más procesadores</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arch-diagram-large">
+                        <svg width="100%" height="300" viewBox="0 0 500 300">
+                            <!-- Nodo 1 -->
+                            <g>
+                                <rect x="50" y="50" width="120" height="140" fill="#f7fafc" stroke="#667eea" stroke-width="3" rx="10"/>
+                                <text x="110" y="35" text-anchor="middle" fill="#667eea" font-weight="bold" font-size="14">Nodo 1</text>
+                                
+                                <rect x="65" y="65" width="90" height="35" fill="#667eea" rx="5"/>
+                                <text x="110" y="87" text-anchor="middle" fill="white" font-weight="bold">CPU 1 & 2</text>
+                                
+                                <rect x="65" y="110" width="90" height="25" fill="#f6ad55" rx="3"/>
+                                <text x="110" y="127" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Cache Local</text>
+                                
+                                <rect x="65" y="145" width="90" height="35" fill="#e53e3e" rx="5"/>
+                                <text x="110" y="167" text-anchor="middle" fill="white" font-weight="bold">Memoria 1</text>
+                            </g>
+                            
+                            <!-- Nodo 2 -->
+                            <g>
+                                <rect x="330" y="50" width="120" height="140" fill="#f7fafc" stroke="#667eea" stroke-width="3" rx="10"/>
+                                <text x="390" y="35" text-anchor="middle" fill="#667eea" font-weight="bold" font-size="14">Nodo 2</text>
+                                
+                                <rect x="345" y="65" width="90" height="35" fill="#667eea" rx="5"/>
+                                <text x="390" y="87" text-anchor="middle" fill="white" font-weight="bold">CPU 3 & 4</text>
+                                
+                                <rect x="345" y="110" width="90" height="25" fill="#f6ad55" rx="3"/>
+                                <text x="390" y="127" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Cache Local</text>
+                                
+                                <rect x="345" y="145" width="90" height="35" fill="#e53e3e" rx="5"/>
+                                <text x="390" y="167" text-anchor="middle" fill="white" font-weight="bold">Memoria 2</text>
+                            </g>
+                            
+                            <!-- Interconexión -->
+                            <rect x="200" y="110" width="100" height="30" fill="#38a169" rx="8"/>
+                            <text x="250" y="130" text-anchor="middle" fill="white" font-weight="bold">Interconexión</text>
+                            <text x="250" y="145" text-anchor="middle" fill="white" font-size="11">de Alta Velocidad</text>
+                            
+                            <!-- Conexiones -->
+                            <line x1="170" y1="125" x2="200" y2="125" stroke="#38a169" stroke-width="4"/>
+                            <line x1="300" y1="125" x2="330" y2="125" stroke="#38a169" stroke-width="4"/>
+                            
+                            <!-- Indicadores de velocidad -->
+                            <text x="110" y="210" text-anchor="middle" fill="#38a169" font-weight="bold" font-size="12">Acceso Local: Rápido</text>
+                            <text x="390" y="210" text-anchor="middle" fill="#38a169" font-weight="bold" font-size="12">Acceso Local: Rápido</text>
+                            <text x="250" y="250" text-anchor="middle" fill="#e53e3e" font-weight="bold" font-size="12">Acceso Remoto: Más Lento</text>
+                            
+                            <!-- Flechas de acceso remoto -->
+                            <path d="M 170 160 Q 250 200 330 160" stroke="#e53e3e" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead-red)"/>
+                            <path d="M 330 160 Q 250 200 170 160" stroke="#e53e3e" stroke-width="2" fill="none" stroke-dasharray="5,5" marker-end="url(#arrowhead-red)"/>
+                            
+                            <defs>
+                                <marker id="arrowhead-red" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#e53e3e"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <div class="pros-cons-detailed">
+                        <div class="pros">
+                            <h3><i class="fas fa-thumbs-up"></i> Ventajas</h3>
+                            <ul>
+                                <li><strong>Mejor escalabilidad:</strong> Soporta 64+ procesadores</li>
+                                <li><strong>Acceso local rápido:</strong> Memoria local sin contención</li>
+                                <li><strong>Menos contención:</strong> Múltiples caminos de memoria</li>
+                                <li><strong>Tolerancia a fallos:</strong> Fallo de un nodo no afecta otros</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Desafíos</h3>
+                            <ul>
+                                <li><strong>Programación compleja:</strong> Debe considerar localidad de datos</li>
+                                <li><strong>Latencia variable:</strong> Acceso local vs remoto muy diferente</li>
+                                <li><strong>Gestión de localidad:</strong> Optimización manual necesaria</li>
+                                <li><strong>Coherencia costosa:</strong> Mantener consistencia entre nodos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: Arquitecturas de Memoria Distribuida -->
+        <section class="slide" id="slide-12">
+            <div class="slide-content">
+                <h1>Arquitecturas de Memoria Distribuida</h1>
+                <div class="distributed-arch">
+                    <div class="arch-diagram-large">
+                        <svg width="100%" height="300" viewBox="0 0 600 300">
+                            <!-- Nodo 1 -->
+                            <g>
+                                <rect x="50" y="50" width="100" height="80" fill="#f7fafc" stroke="#667eea" stroke-width="3" rx="8"/>
+                                <rect x="60" y="60" width="80" height="25" fill="#667eea" rx="3"/>
+                                <text x="100" y="76" text-anchor="middle" fill="white" font-weight="bold">CPU 1</text>
+                                <rect x="60" y="95" width="80" height="25" fill="#e53e3e" rx="3"/>
+                                <text x="100" y="111" text-anchor="middle" fill="white" font-weight="bold">Memoria 1</text>
+                                <text x="100" y="145" text-anchor="middle" fill="#667eea" font-weight="bold">Nodo 1</text>
+                            </g>
+                            
+                            <!-- Nodo 2 -->
+                            <g>
+                                <rect x="250" y="50" width="100" height="80" fill="#f7fafc" stroke="#667eea" stroke-width="3" rx="8"/>
+                                <rect x="260" y="60" width="80" height="25" fill="#667eea" rx="3"/>
+                                <text x="300" y="76" text-anchor="middle" fill="white" font-weight="bold">CPU 2</text>
+                                <rect x="260" y="95" width="80" height="25" fill="#e53e3e" rx="3"/>
+                                <text x="300" y="111" text-anchor="middle" fill="white" font-weight="bold">Memoria 2</text>
+                                <text x="300" y="145" text-anchor="middle" fill="#667eea" font-weight="bold">Nodo 2</text>
+                            </g>
+                            
+                            <!-- Nodo 3 -->
+                            <g>
+                                <rect x="450" y="50" width="100" height="80" fill="#f7fafc" stroke="#667eea" stroke-width="3" rx="8"/>
+                                <rect x="460" y="60" width="80" height="25" fill="#667eea" rx="3"/>
+                                <text x="500" y="76" text-anchor="middle" fill="white" font-weight="bold">CPU 3</text>
+                                <rect x="460" y="95" width="80" height="25" fill="#e53e3e" rx="3"/>
+                                <text x="500" y="111" text-anchor="middle" fill="white" font-weight="bold">Memoria 3</text>
+                                <text x="500" y="145" text-anchor="middle" fill="#667eea" font-weight="bold">Nodo 3</text>
+                            </g>
+                            
+                            <!-- Nodo 4 -->
+                            <g>
+                                <rect x="150" y="180" width="100" height="80" fill="#f7fafc" stroke="#667eea" stroke-width="3" rx="8"/>
+                                <rect x="160" y="190" width="80" height="25" fill="#667eea" rx="3"/>
+                                <text x="200" y="206" text-anchor="middle" fill="white" font-weight="bold">CPU 4</text>
+                                <rect x="160" y="225" width="80" height="25" fill="#e53e3e" rx="3"/>
+                                <text x="200" y="241" text-anchor="middle" fill="white" font-weight="bold">Memoria 4</text>
+                                <text x="200" y="275" text-anchor="middle" fill="#667eea" font-weight="bold">Nodo 4</text>
+                            </g>
+                            
+                            <!-- Nodo 5 -->
+                            <g>
+                                <rect x="350" y="180" width="100" height="80" fill="#f7fafc" stroke="#667eea" stroke-width="3" rx="8"/>
+                                <rect x="360" y="190" width="80" height="25" fill="#667eea" rx="3"/>
+                                <text x="400" y="206" text-anchor="middle" fill="white" font-weight="bold">CPU 5</text>
+                                <rect x="360" y="225" width="80" height="25" fill="#e53e3e" rx="3"/>
+                                <text x="400" y="241" text-anchor="middle" fill="white" font-weight="bold">Memoria 5</text>
+                                <text x="400" y="275" text-anchor="middle" fill="#667eea" font-weight="bold">Nodo 5</text>
+                            </g>
+                            
+                            <!-- Red de interconexión -->
+                            <circle cx="300" cy="150" r="30" fill="#38a169" opacity="0.8"/>
+                            <text x="300" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Red de</text>
+                            <text x="300" y="170" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Interconexión</text>
+                            
+                            <!-- Conexiones -->
+                            <line x1="150" y1="90" x2="270" y2="130" stroke="#38a169" stroke-width="3"/>
+                            <line x1="250" y1="90" x2="270" y2="130" stroke="#38a169" stroke-width="3"/>
+                            <line x1="450" y1="90" x2="330" y2="130" stroke="#38a169" stroke-width="3"/>
+                            <line x1="250" y1="220" x2="270" y2="170" stroke="#38a169" stroke-width="3"/>
+                            <line x1="350" y1="220" x2="330" y2="170" stroke="#38a169" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="characteristics">
+                        <div class="char-item">
+                            <h3><i class="fas fa-network-wired"></i> Características</h3>
+                            <ul>
+                                <li>Cada nodo tiene su propia memoria</li>
+                                <li>Comunicación por paso de mensajes</li>
+                                <li>No hay memoria global compartida</li>
+                                <li>Escalabilidad teóricamente ilimitada</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="char-item">
+                            <h3><i class="fas fa-tools"></i> Tecnologías</h3>
+                            <ul>
+                                <li>Clusters de computadoras</li>
+                                <li>Redes de estaciones de trabajo</li>
+                                <li>Supercomputadoras masivamente paralelas</li>
+                                <li>Computación en la nube</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="char-item">
+                            <h3><i class="fas fa-balance-scale"></i> Ventajas vs Desventajas</h3>
+                            <div class="mini-pros-cons">
+                                <div class="mini-pros">
+                                    <strong>✓ Pros:</strong> Escalabilidad, costo-efectividad, tolerancia a fallos
+                                </div>
+                                <div class="mini-cons">
+                                    <strong>✗ Contras:</strong> Programación compleja, latencia de comunicación, sincronización difícil
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Introducción a Niveles de Paralelismo -->
+        <section class="slide" id="slide-13">
+            <div class="slide-content">
+                <h1>Niveles de Paralelismo</h1>
+                <div class="parallelism-intro">
+                    <div class="intro-content">
+                        <h2>Clasificación por Granularidad</h2>
+                        <p class="intro-text">El paralelismo puede clasificarse según el nivel de granularidad en el que se aplica, desde el procesamiento de bits individuales hasta la ejecución de tareas completas.</p>
+                        
+                        <div class="levels-overview">
+                            <div class="level-overview">
+                                <div class="level-icon-large">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <h3>Nivel de Bit</h3>
+                                <p>Procesamiento simultáneo de múltiples bits en operaciones aritméticas y lógicas</p>
+                            </div>
+                            
+                            <div class="level-overview">
+                                <div class="level-icon-large">
+                                    <i class="fas fa-list-ol"></i>
+                                </div>
+                                <h3>Nivel de Instrucción</h3>
+                                <p>Ejecución simultánea de múltiples instrucciones mediante pipelining y superescalar</p>
+                            </div>
+                            
+                            <div class="level-overview">
+                                <div class="level-icon-large">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h3>Nivel de Datos</h3>
+                                <p>Aplicación de la misma operación a múltiples elementos de datos (SIMD)</p>
+                            </div>
+                            
+                            <div class="level-overview">
+                                <div class="level-icon-large">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <h3>Nivel de Tareas</h3>
+                                <p>Ejecución simultánea de tareas independientes o débilmente acopladas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="granularity-spectrum">
+                            <h3>Espectro de Granularidad</h3>
+                            <div class="spectrum">
+                                <div class="spectrum-item fine">
+                                    <span class="spectrum-label">Granularidad Fina</span>
+                                    <div class="spectrum-bar"></div>
+                                </div>
+                                <div class="spectrum-arrow">→</div>
+                                <div class="spectrum-item coarse">
+                                    <span class="spectrum-label">Granularidad Gruesa</span>
+                                    <div class="spectrum-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13A: Paralelismo a Nivel de Bit -->
+        <section class="slide" id="slide-13a">
+            <div class="slide-content">
+                <h1>Paralelismo a Nivel de Bit</h1>
+                <div class="bit-level-focus">
+                    <div class="concept-explanation">
+                        <h2><i class="fas fa-microchip"></i> Concepto Fundamental</h2>
+                        <p class="concept-text">El paralelismo a nivel de bit permite el procesamiento simultáneo de múltiples bits en operaciones aritméticas y lógicas, aprovechando el ancho de palabra del procesador.</p>
+                        
+                        <div class="bit-characteristics">
+                            <div class="characteristic">
+                                <h3><i class="fas fa-clock"></i> Simultaneidad</h3>
+                                <p>Todos los bits de una palabra se procesan al mismo tiempo</p>
+                            </div>
+                            <div class="characteristic">
+                                <h3><i class="fas fa-expand-arrows-alt"></i> Ancho de Palabra</h3>
+                                <p>Limitado por la arquitectura del procesador (8, 16, 32, 64 bits)</p>
+                            </div>
+                            <div class="characteristic">
+                                <h3><i class="fas fa-bolt"></i> Hardware Dedicado</h3>
+                                <p>Circuitos especializados para operaciones paralelas</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bit-example-detailed">
+                        <h2>Ejemplo: Suma de 32 bits</h2>
+                        <div class="bit-operation">
+                            <div class="operands">
+                                <div class="bit-row">
+                                    <span class="operand-label">A (32 bits):</span>
+                                    <div class="bits-container">
+                                        <div class="bit-group">
+                                            <span class="bit">1</span><span class="bit">0</span><span class="bit">1</span><span class="bit">1</span>
+                                            <span class="bit">0</span><span class="bit">1</span><span class="bit">0</span><span class="bit">1</span>
+                                        </div>
+                                        <span class="dots">...</span>
+                                        <div class="bit-group">
+                                            <span class="bit">1</span><span class="bit">1</span><span class="bit">0</span><span class="bit">0</span>
+                                            <span class="bit">1</span><span class="bit">0</span><span class="bit">1</span><span class="bit">1</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bit-row">
+                                    <span class="operand-label">B (32 bits):</span>
+                                    <div class="bits-container">
+                                        <div class="bit-group">
+                                            <span class="bit">0</span><span class="bit">1</span><span class="bit">1</span><span class="bit">0</span>
+                                            <span class="bit">1</span><span class="bit">0</span><span class="bit">1</span><span class="bit">1</span>
+                                        </div>
+                                        <span class="dots">...</span>
+                                        <div class="bit-group">
+                                            <span class="bit">0</span><span class="bit">0</span><span class="bit">1</span><span class="bit">1</span>
+                                            <span class="bit">0</span><span class="bit">1</span><span class="bit">0</span><span class="bit">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="operation-symbol">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            
+                            <div class="parallel-processing">
+                                <div class="processing-note">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Todos los 32 bits se procesan simultáneamente</span>
+                                </div>
+                                <div class="alu-diagram">
+                                    <svg width="100%" height="120" viewBox="0 0 400 120">
+                                        <!-- ALU -->
+                                        <rect x="150" y="40" width="100" height="60" fill="#667eea" rx="10"/>
+                                        <text x="200" y="75" text-anchor="middle" fill="white" font-weight="bold">ALU 32-bit</text>
+                                        
+                                        <!-- Entradas -->
+                                        <line x1="50" y1="50" x2="150" y2="50" stroke="#38a169" stroke-width="3"/>
+                                        <text x="100" y="45" text-anchor="middle" fill="#38a169" font-weight="bold">A[31:0]</text>
+                                        
+                                        <line x1="50" y1="90" x2="150" y2="90" stroke="#38a169" stroke-width="3"/>
+                                        <text x="100" y="105" text-anchor="middle" fill="#38a169" font-weight="bold">B[31:0]</text>
+                                        
+                                        <!-- Salida -->
+                                        <line x1="250" y1="70" x2="350" y2="70" stroke="#e53e3e" stroke-width="3"/>
+                                        <text x="300" y="65" text-anchor="middle" fill="#e53e3e" font-weight="bold">Resultado[31:0]</text>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="advantages-limitations">
+                            <div class="advantages">
+                                <h3><i class="fas fa-thumbs-up"></i> Ventajas</h3>
+                                <ul>
+                                    <li>Transparente al programador</li>
+                                    <li>Implementado en hardware</li>
+                                    <li>Mejora automática del rendimiento</li>
+                                    <li>No requiere modificación de código</li>
+                                </ul>
+                            </div>
+                            <div class="limitations">
+                                <h3><i class="fas fa-exclamation-triangle"></i> Limitaciones</h3>
+                                <ul>
+                                    <li>Limitado por el ancho de palabra</li>
+                                    <li>Dependiente de la arquitectura</li>
+                                    <li>No escalable por software</li>
+                                    <li>Paralelismo fijo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13B: Paralelismo a Nivel de Instrucción -->
+        <section class="slide" id="slide-13b">
+            <div class="slide-content">
+                <h1>Paralelismo a Nivel de Instrucción (ILP)</h1>
+                <div class="instruction-level-focus">
+                    <div class="concept-explanation">
+                        <h2><i class="fas fa-list-ol"></i> Concepto Fundamental</h2>
+                        <p class="concept-text">El ILP permite la ejecución simultánea de múltiples instrucciones mediante técnicas como pipelining, ejecución superescalar y predicción de saltos.</p>
+                    </div>
+                    
+                    <div class="ilp-techniques">
+                        <div class="technique-card">
+                            <h3><i class="fas fa-stream"></i> Pipelining</h3>
+                            <p>Solapamiento de las fases de ejecución de instrucciones</p>
+                            <div class="pipeline-detailed">
+                                <svg width="100%" height="200" viewBox="0 0 500 200">
+                                    <!-- Etapas del pipeline -->
+                                    <rect x="50" y="30" width="80" height="30" fill="#667eea" rx="5"/>
+                                    <text x="90" y="50" text-anchor="middle" fill="white" font-weight="bold">Fetch</text>
+                                    
+                                    <rect x="150" y="30" width="80" height="30" fill="#38a169" rx="5"/>
+                                    <text x="190" y="50" text-anchor="middle" fill="white" font-weight="bold">Decode</text>
+                                    
+                                    <rect x="250" y="30" width="80" height="30" fill="#f6ad55" rx="5"/>
+                                    <text x="290" y="50" text-anchor="middle" fill="white" font-weight="bold">Execute</text>
+                                    
+                                    <rect x="350" y="30" width="80" height="30" fill="#e53e3e" rx="5"/>
+                                    <text x="390" y="50" text-anchor="middle" fill="white" font-weight="bold">Write</text>
+                                    
+                                    <!-- Instrucciones en pipeline -->
+                                    <text x="20" y="90" font-weight="bold">Inst 1:</text>
+                                    <rect x="50" y="75" width="80" height="20" fill="#667eea" opacity="0.7"/>
+                                    <rect x="150" y="75" width="80" height="20" fill="#38a169" opacity="0.7"/>
+                                    <rect x="250" y="75" width="80" height="20" fill="#f6ad55" opacity="0.7"/>
+                                    <rect x="350" y="75" width="80" height="20" fill="#e53e3e" opacity="0.7"/>
+                                    
+                                    <text x="20" y="115" font-weight="bold">Inst 2:</text>
+                                    <rect x="150" y="100" width="80" height="20" fill="#667eea" opacity="0.7"/>
+                                    <rect x="250" y="100" width="80" height="20" fill="#38a169" opacity="0.7"/>
+                                    <rect x="350" y="100" width="80" height="20" fill="#f6ad55" opacity="0.7"/>
+                                    
+                                    <text x="20" y="140" font-weight="bold">Inst 3:</text>
+                                    <rect x="250" y="125" width="80" height="20" fill="#667eea" opacity="0.7"/>
+                                    <rect x="350" y="125" width="80" height="20" fill="#38a169" opacity="0.7"/>
+                                    
+                                    <text x="20" y="165" font-weight="bold">Inst 4:</text>
+                                    <rect x="350" y="150" width="80" height="20" fill="#667eea" opacity="0.7"/>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="technique-card">
+                            <h3><i class="fas fa-rocket"></i> Ejecución Superescalar</h3>
+                            <p>Múltiples unidades de ejecución funcionando en paralelo</p>
+                            <div class="superscalar-diagram">
+                                <svg width="100%" height="150" viewBox="0 0 400 150">
+                                    <!-- Unidades de ejecución -->
+                                    <rect x="50" y="40" width="80" height="30" fill="#667eea" rx="5"/>
+                                    <text x="90" y="60" text-anchor="middle" fill="white" font-weight="bold">ALU 1</text>
+                                    
+                                    <rect x="50" y="80" width="80" height="30" fill="#38a169" rx="5"/>
+                                    <text x="90" y="100" text-anchor="middle" fill="white" font-weight="bold">ALU 2</text>
+                                    
+                                    <rect x="200" y="40" width="80" height="30" fill="#f6ad55" rx="5"/>
+                                    <text x="240" y="60" text-anchor="middle" fill="white" font-weight="bold">FPU</text>
+                                    
+                                    <rect x="200" y="80" width="80" height="30" fill="#e53e3e" rx="5"/>
+                                    <text x="240" y="100" text-anchor="middle" fill="white" font-weight="bold">Load/Store</text>
+                                    
+                                    <!-- Instrucciones simultáneas -->
+                                    <text x="350" y="60" font-weight="bold">4 instrucciones</text>
+                                    <text x="350" y="75" font-weight="bold">simultáneas</text>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="technique-card">
+                            <h3><i class="fas fa-code"></i> VLIW</h3>
+                            <p>Very Long Instruction Word - Instrucciones muy largas</p>
+                            <div class="vliw-example">
+                                <div class="instruction-word">
+                                    <div class="field">Op1</div>
+                                    <div class="field">Op2</div>
+                                    <div class="field">Op3</div>
+                                    <div class="field">Op4</div>
+                                </div>
+                                <p class="vliw-note">Una instrucción VLIW contiene múltiples operaciones</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ilp-benefits">
+                        <h3>Beneficios del ILP</h3>
+                        <div class="benefits-grid">
+                            <div class="benefit">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Mayor throughput de instrucciones</span>
+                            </div>
+                            <div class="benefit">
+                                <i class="fas fa-clock"></i>
+                                <span>Mejor utilización de recursos</span>
+                            </div>
+                            <div class="benefit">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Incremento del rendimiento</span>
+                            </div>
+                            <div class="benefit">
+                                <i class="fas fa-cogs"></i>
+                                <span>Optimización automática</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13C: Paralelismo a Nivel de Datos -->
+        <section class="slide" id="slide-13c">
+            <div class="slide-content">
+                <h1>Paralelismo a Nivel de Datos (DLP)</h1>
+                <div class="data-level-focus">
+                    <div class="concept-explanation">
+                        <h2><i class="fas fa-database"></i> Concepto Fundamental</h2>
+                        <p class="concept-text">El DLP aplica la misma operación a múltiples elementos de datos simultáneamente, siguiendo el modelo SIMD (Single Instruction, Multiple Data).</p>
+                    </div>
+                    
+                    <div class="simd-explanation">
+                        <h3>Modelo SIMD</h3>
+                        <div class="simd-diagram">
+                            <svg width="100%" height="200" viewBox="0 0 500 200">
+                                <!-- Unidad de control -->
+                                <rect x="200" y="20" width="100" height="40" fill="#667eea" rx="8"/>
+                                <text x="250" y="45" text-anchor="middle" fill="white" font-weight="bold">Unidad de Control</text>
+                                
+                                <!-- Unidades de procesamiento -->
+                                <rect x="50" y="100" width="80" height="40" fill="#38a169" rx="5"/>
+                                <text x="90" y="125" text-anchor="middle" fill="white" font-weight="bold">PE 1</text>
+                                
+                                <rect x="150" y="100" width="80" height="40" fill="#38a169" rx="5"/>
+                                <text x="190" y="125" text-anchor="middle" fill="white" font-weight="bold">PE 2</text>
+                                
+                                <rect x="250" y="100" width="80" height="40" fill="#38a169" rx="5"/>
+                                <text x="290" y="125" text-anchor="middle" fill="white" font-weight="bold">PE 3</text>
+                                
+                                <rect x="350" y="100" width="80" height="40" fill="#38a169" rx="5"/>
+                                <text x="390" y="125" text-anchor="middle" fill="white" font-weight="bold">PE 4</text>
+                                
+                                <!-- Conexiones -->
+                                <line x1="250" y1="60" x2="90" y2="100" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="250" y1="60" x2="190" y2="100" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="250" y1="60" x2="290" y2="100" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="250" y1="60" x2="390" y2="100" stroke="#4a5568" stroke-width="2"/>
+                                
+                                <!-- Datos -->
+                                <rect x="50" y="160" width="80" height="25" fill="#e53e3e" rx="3"/>
+                                <text x="90" y="177" text-anchor="middle" fill="white" font-weight="bold">Datos 1</text>
+                                
+                                <rect x="150" y="160" width="80" height="25" fill="#e53e3e" rx="3"/>
+                                <text x="190" y="177" text-anchor="middle" fill="white" font-weight="bold">Datos 2</text>
+                                
+                                <rect x="250" y="160" width="80" height="25" fill="#e53e3e" rx="3"/>
+                                <text x="290" y="177" text-anchor="middle" fill="white" font-weight="bold">Datos 3</text>
+                                
+                                <rect x="350" y="160" width="80" height="25" fill="#e53e3e" rx="3"/>
+                                <text x="390" y="177" text-anchor="middle" fill="white" font-weight="bold">Datos 4</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="vector-example-detailed">
+                        <h3>Ejemplo: Suma de Vectores</h3>
+                        <div class="vector-operation">
+                            <div class="vectors">
+                                <div class="vector-display">
+                                    <span class="vector-label">Vector A:</span>
+                                    <div class="vector-elements">
+                                        <span class="element">1.5</span>
+                                        <span class="element">2.3</span>
+                                        <span class="element">3.7</span>
+                                        <span class="element">4.1</span>
+                                        <span class="element">5.9</span>
+                                        <span class="element">6.2</span>
+                                        <span class="element">7.8</span>
+                                        <span class="element">8.4</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="operation-symbol">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                
+                                <div class="vector-display">
+                                    <span class="vector-label">Vector B:</span>
+                                    <div class="vector-elements">
+                                        <span class="element">0.5</span>
+                                        <span class="element">1.7</span>
+                                        <span class="element">2.3</span>
+                                        <span class="element">3.9</span>
+                                        <span class="element">4.1</span>
+                                        <span class="element">5.8</span>
+                                        <span class="element">6.2</span>
+                                        <span class="element">7.6</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="parallel-operations">
+                                <h4>Operaciones Simultáneas:</h4>
+                                <div class="ops-grid">
+                                    <div class="op">1.5 + 0.5</div>
+                                    <div class="op">2.3 + 1.7</div>
+                                    <div class="op">3.7 + 2.3</div>
+                                    <div class="op">4.1 + 3.9</div>
+                                    <div class="op">5.9 + 4.1</div>
+                                    <div class="op">6.2 + 5.8</div>
+                                    <div class="op">7.8 + 6.2</div>
+                                    <div class="op">8.4 + 7.6</div>
+                                </div>
+                            </div>
+                            
+                            <div class="result-vector">
+                                <span class="vector-label">Resultado C:</span>
+                                <div class="vector-elements result">
+                                    <span class="element">2.0</span>
+                                    <span class="element">4.0</span>
+                                    <span class="element">6.0</span>
+                                    <span class="element">8.0</span>
+                                    <span class="element">10.0</span>
+                                    <span class="element">12.0</span>
+                                    <span class="element">14.0</span>
+                                    <span class="element">16.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dlp-applications">
+                        <h3>Aplicaciones del DLP</h3>
+                        <div class="applications-grid">
+                            <div class="application">
+                                <i class="fas fa-image"></i>
+                                <h4>Procesamiento de Imágenes</h4>
+                                <p>Filtros, transformaciones, efectos</p>
+                            </div>
+                            <div class="application">
+                                <i class="fas fa-calculator"></i>
+                                <h4>Computación Científica</h4>
+                                <p>Simulaciones, cálculos matriciales</p>
+                            </div>
+                            <div class="application">
+                                <i class="fas fa-chart-line"></i>
+                                <h4>Análisis de Datos</h4>
+                                <p>Estadísticas, machine learning</p>
+                            </div>
+                            <div class="application">
+                                <i class="fas fa-gamepad"></i>
+                                <h4>Gráficos 3D</h4>
+                                <p>Renderizado, shaders, geometría</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13D: Paralelismo a Nivel de Tareas -->
+        <section class="slide" id="slide-13d">
+            <div class="slide-content">
+                <h1>Paralelismo a Nivel de Tareas (TLP)</h1>
+                <div class="task-level-focus">
+                    <div class="concept-explanation">
+                        <h2><i class="fas fa-tasks"></i> Concepto Fundamental</h2>
+                        <p class="concept-text">El TLP permite la ejecución simultánea de tareas independientes o débilmente acopladas, distribuyendo el trabajo entre múltiples procesadores o núcleos.</p>
+                    </div>
+                    
+                    <div class="task-characteristics">
+                        <div class="characteristic-card">
+                            <h3><i class="fas fa-puzzle-piece"></i> Independencia</h3>
+                            <p>Las tareas pueden ejecutarse sin dependencias estrictas entre ellas</p>
+                        </div>
+                        <div class="characteristic-card">
+                            <h3><i class="fas fa-balance-scale"></i> Balanceamiento</h3>
+                            <p>Distribución equitativa de la carga de trabajo entre procesadores</p>
+                        </div>
+                        <div class="characteristic-card">
+                            <h3><i class="fas fa-sync"></i> Sincronización</h3>
+                            <p>Coordinación mínima necesaria entre tareas paralelas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="task-example-detailed">
+                        <h3>Ejemplo: Procesamiento de Imagen</h3>
+                        <div class="image-processing-pipeline">
+                            <div class="input-image">
+                                <div class="image-placeholder">
+                                    <i class="fas fa-image"></i>
+                                    <span>Imagen Original</span>
+                                </div>
+                            </div>
+                            
+                            <div class="parallel-tasks">
+                                <div class="task-flow">
+                                    <div class="task-box">
+                                        <div class="task-icon">🔍</div>
+                                        <h4>Detección de Bordes</h4>
+                                        <div class="task-details">
+                                            <p>• Filtro Sobel</p>
+                                            <p>• Detección de contornos</p>
+                                            <p>• Análisis de gradientes</p>
+                                        </div>
+                                        <div class="processor-assignment">CPU 1</div>
+                                    </div>
+                                    
+                                    <div class="task-box">
+                                        <div class="task-icon">🎨</div>
+                                        <h4>Ajuste de Color</h4>
+                                        <div class="task-details">
+                                            <p>• Corrección gamma</p>
+                                            <p>• Balance de blancos</p>
+                                            <p>• Saturación</p>
+                                        </div>
+                                        <div class="processor-assignment">CPU 2</div>
+                                    </div>
+                                    
+                                    <div class="task-box">
+                                        <div class="task-icon">📏</div>
+                                        <h4>Redimensionado</h4>
+                                        <div class="task-details">
+                                            <p>• Interpolación bicúbica</p>
+                                            <p>• Escalado adaptativo</p>
+                                            <p>• Preservación de aspecto</p>
+                                        </div>
+                                        <div class="processor-assignment">CPU 3</div>
+                                    </div>
+                                    
+                                    <div class="task-box">
+                                        <div class="task-icon">🔧</div>
+                                        <h4>Aplicar Filtros</h4>
+                                        <div class="task-details">
+                                            <p>• Desenfoque gaussiano</p>
+                                            <p>• Nitidez</p>
+                                            <p>• Efectos artísticos</p>
+                                        </div>
+                                        <div class="processor-assignment">CPU 4</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="synchronization-point">
+                                <div class="sync-icon">
+                                    <i class="fas fa-sync"></i>
+                                </div>
+                                <span>Punto de Sincronización</span>
+                            </div>
+                            
+                            <div class="output-results">
+                                <div class="result-item">
+                                    <i class="fas fa-file-image"></i>
+                                    <span>Bordes Detectados</span>
+                                </div>
+                                <div class="result-item">
+                                    <i class="fas fa-palette"></i>
+                                    <span>Color Corregido</span>
+                                </div>
+                                <div class="result-item">
+                                    <i class="fas fa-expand"></i>
+                                    <span>Imagen Escalada</span>
+                                </div>
+                                <div class="result-item">
+                                    <i class="fas fa-magic"></i>
+                                    <span>Filtros Aplicados</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tlp-models">
+                        <h3>Modelos de Paralelismo de Tareas</h3>
+                        <div class="models-grid">
+                            <div class="model-card">
+                                <h4><i class="fas fa-share-alt"></i> Fork-Join</h4>
+                                <p>División de tareas y posterior unión de resultados</p>
+                                <div class="model-diagram">
+                                    <svg width="100%" height="80" viewBox="0 0 200 80">
+                                        <circle cx="100" cy="20" r="8" fill="#667eea"/>
+                                        <line x1="100" y1="28" x2="70" y2="50" stroke="#4a5568" stroke-width="2"/>
+                                        <line x1="100" y1="28" x2="130" y2="50" stroke="#4a5568" stroke-width="2"/>
+                                        <circle cx="70" cy="50" r="6" fill="#38a169"/>
+                                        <circle cx="130" cy="50" r="6" fill="#38a169"/>
+                                        <line x1="70" y1="56" x2="100" y2="70" stroke="#4a5568" stroke-width="2"/>
+                                        <line x1="130" y1="56" x2="100" y2="70" stroke="#4a5568" stroke-width="2"/>
+                                        <circle cx="100" cy="70" r="8" fill="#e53e3e"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                            <div class="model-card">
+                                <h4><i class="fas fa-stream"></i> Pipeline</h4>
+                                <p>Procesamiento en etapas secuenciales paralelas</p>
+                                <div class="model-diagram">
+                                    <svg width="100%" height="80" viewBox="0 0 200 80">
+                                        <rect x="20" y="30" width="30" height="20" fill="#667eea" rx="3"/>
+                                        <rect x="70" y="30" width="30" height="20" fill="#38a169" rx="3"/>
+                                        <rect x="120" y="30" width="30" height="20" fill="#f6ad55" rx="3"/>
+                                        <rect x="170" y="30" width="30" height="20" fill="#e53e3e" rx="3"/>
+                                        <line x1="50" y1="40" x2="70" y2="40" stroke="#4a5568" stroke-width="2" marker-end="url(#arrowhead)"/>
+                                        <line x1="100" y1="40" x2="120" y2="40" stroke="#4a5568" stroke-width="2" marker-end="url(#arrowhead)"/>
+                                        <line x1="150" y1="40" x2="170" y2="40" stroke="#4a5568" stroke-width="2" marker-end="url(#arrowhead)"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                            <div class="model-card">
+                                <h4><i class="fas fa-th"></i> Divide y Vencerás</h4>
+                                <p>Descomposición recursiva del problema</p>
+                                <div class="model-diagram">
+                                    <svg width="100%" height="80" viewBox="0 0 200 80">
+                                        <rect x="85" y="10" width="30" height="15" fill="#667eea" rx="3"/>
+                                        <rect x="50" y="35" width="25" height="12" fill="#38a169" rx="2"/>
+                                        <rect x="125" y="35" width="25" height="12" fill="#38a169" rx="2"/>
+                                        <rect x="35" y="55" width="20" height="10" fill="#f6ad55" rx="2"/>
+                                        <rect x="65" y="55" width="20" height="10" fill="#f6ad55" rx="2"/>
+                                        <rect x="115" y="55" width="20" height="10" fill="#f6ad55" rx="2"/>
+                                        <rect x="145" y="55" width="20" height="10" fill="#f6ad55" rx="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14: Métricas de Rendimiento - Introducción -->
+        <section class="slide" id="slide-14">
+            <div class="slide-content">
+                <h1>Métricas de Rendimiento</h1>
+                <div class="intro-content">
+                    <div class="intro-text">
+                        <p class="lead">Para evaluar la efectividad de la programación paralela, necesitamos métricas que nos permitan medir y comparar el rendimiento.</p>
+                    </div>
+                    <div class="metrics-overview">
+                        <div class="metric-preview">
+                            <div class="metric-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <h3>Speedup</h3>
+                            <p>¿Qué tan rápido es comparado con la versión secuencial?</p>
+                        </div>
+                        <div class="metric-preview">
+                            <div class="metric-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <h3>Eficiencia</h3>
+                            <p>¿Qué tan bien utilizamos los recursos disponibles?</p>
+                        </div>
+                        <div class="metric-preview">
+                            <div class="metric-icon">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                            </div>
+                            <h3>Escalabilidad</h3>
+                            <p>¿Cómo se comporta al aumentar el tamaño del problema?</p>
+                        </div>
+                        <div class="metric-preview">
+                            <div class="metric-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Ley de Amdahl</h3>
+                            <p>¿Cuál es el límite teórico de mejora?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14A: Speedup (Aceleración) -->
+        <section class="slide" id="slide-14a">
+            <div class="slide-content">
+                <h1>Speedup (Aceleración)</h1>
+                <div class="metric-detail">
+                    <div class="formula-section">
+                        <div class="formula-box">
+                            <span class="formula-text">S(p) = T₁ / Tₚ</span>
+                            <div class="formula-explanation">
+                                <p><strong>T₁</strong> = Tiempo con 1 procesador</p>
+                                <p><strong>Tₚ</strong> = Tiempo con p procesadores</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="speedup-visualization">
+                        <div class="chart-container">
+                            <h3>Speedup vs. Número de Procesadores</h3>
+                            <svg width="100%" height="300" viewBox="0 0 400 300">
+                                <!-- Ejes -->
+                                <line x1="50" y1="250" x2="350" y2="250" stroke="#4a5568" stroke-width="2"/>
+                                <line x1="50" y1="250" x2="50" y2="50" stroke="#4a5568" stroke-width="2"/>
+                                
+                                <!-- Speedup ideal -->
+                                <line x1="50" y1="250" x2="350" y2="50" stroke="#38a169" stroke-width="3" stroke-dasharray="5,5"/>
+                                <text x="280" y="80" fill="#38a169" font-size="14" font-weight="bold">Speedup Ideal</text>
+                                
+                                <!-- Speedup real -->
+                                <path d="M 50 250 Q 150 180 200 150 Q 280 120 350 110" stroke="#667eea" stroke-width="3" fill="none"/>
+                                <text x="280" y="130" fill="#667eea" font-size="14" font-weight="bold">Speedup Real</text>
+                                
+                                <!-- Puntos de referencia -->
+                                <circle cx="100" cy="200" r="4" fill="#667eea"/>
+                                <circle cx="150" cy="170" r="4" fill="#667eea"/>
+                                <circle cx="200" cy="150" r="4" fill="#667eea"/>
+                                <circle cx="250" cy="135" r="4" fill="#667eea"/>
+                                
+                                <!-- Etiquetas de ejes -->
+                                <text x="200" y="280" text-anchor="middle" font-size="14">Número de Procesadores</text>
+                                <text x="25" y="150" text-anchor="middle" font-size="14" transform="rotate(-90 25 150)">Speedup</text>
+                                
+                                <!-- Marcas en ejes -->
+                                <text x="100" y="265" text-anchor="middle" font-size="12">2</text>
+                                <text x="150" y="265" text-anchor="middle" font-size="12">4</text>
+                                <text x="200" y="265" text-anchor="middle" font-size="12">8</text>
+                                <text x="250" y="265" text-anchor="middle" font-size="12">16</text>
+                                
+                                <text x="45" y="200" text-anchor="end" font-size="12">2x</text>
+                                <text x="45" y="150" text-anchor="end" font-size="12">4x</text>
+                                <text x="45" y="100" text-anchor="end" font-size="12">8x</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="speedup-examples">
+                        <div class="example-box">
+                            <h4>Ejemplo Práctico</h4>
+                            <p>Si un programa toma 100 segundos en 1 procesador y 25 segundos en 4 procesadores:</p>
+                            <div class="calculation">
+                                <span>S(4) = 100s / 25s = 4x</span>
+                            </div>
+                            <p class="result">¡Speedup perfecto!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14B: Eficiencia -->
+        <section class="slide" id="slide-14b">
+            <div class="slide-content">
+                <h1>Eficiencia</h1>
+                <div class="metric-detail">
+                    <div class="formula-section">
+                        <div class="formula-box">
+                            <span class="formula-text">E(p) = S(p) / p</span>
+                            <div class="formula-explanation">
+                                <p>Mide qué tan bien se utilizan los procesadores</p>
+                                <p><strong>Rango:</strong> 0 ≤ E(p) ≤ 1</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="efficiency-scale">
+                        <h3>Interpretación de la Eficiencia</h3>
+                        <div class="efficiency-examples">
+                            <div class="eff-example excellent">
+                                <div class="eff-value">90-100%</div>
+                                <div class="eff-label">Excelente</div>
+                                <div class="eff-desc">Uso óptimo de recursos</div>
+                            </div>
+                            <div class="eff-example good">
+                                <div class="eff-value">70-89%</div>
+                                <div class="eff-label">Buena</div>
+                                <div class="eff-desc">Uso eficiente</div>
+                            </div>
+                            <div class="eff-example average">
+                                <div class="eff-value">50-69%</div>
+                                <div class="eff-label">Aceptable</div>
+                                <div class="eff-desc">Hay margen de mejora</div>
+                            </div>
+                            <div class="eff-example poor">
+                                <div class="eff-value">< 50%</div>
+                                <div class="eff-label">Pobre</div>
+                                <div class="eff-desc">Recursos desperdiciados</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="efficiency-factors">
+                        <h3>Factores que Afectan la Eficiencia</h3>
+                        <div class="factors-grid">
+                            <div class="factor">
+                                <i class="fas fa-exchange-alt"></i>
+                                <h4>Comunicación</h4>
+                                <p>Overhead de sincronización entre procesos</p>
+                            </div>
+                            <div class="factor">
+                                <i class="fas fa-balance-scale"></i>
+                                <h4>Balance de Carga</h4>
+                                <p>Distribución equitativa del trabajo</p>
+                            </div>
+                            <div class="factor">
+                                <i class="fas fa-link"></i>
+                                <h4>Dependencias</h4>
+                                <p>Partes secuenciales del algoritmo</p>
+                            </div>
+                            <div class="factor">
+                                <i class="fas fa-memory"></i>
+                                <h4>Memoria</h4>
+                                <p>Acceso a memoria compartida o distribuida</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14C: Escalabilidad -->
+        <section class="slide" id="slide-14c">
+            <div class="slide-content">
+                <h1>Escalabilidad</h1>
+                <div class="metric-detail">
+                    <div class="scalability-intro">
+                        <p class="lead">La escalabilidad mide cómo se comporta el rendimiento cuando aumentamos los recursos o el tamaño del problema.</p>
+                    </div>
+                    
+                    <div class="scalability-types">
+                        <div class="scale-type strong">
+                            <div class="scale-header">
+                                <h3><i class="fas fa-compress"></i> Escalabilidad Fuerte</h3>
+                                <p class="scale-subtitle">Problema fijo, más procesadores</p>
+                            </div>
+                            <div class="scale-visual">
+                                <div class="problem-container">
+                                    <div class="problem-size fixed">
+                                        <i class="fas fa-puzzle-piece"></i>
+                                        <span>Problema Fijo</span>
+                                    </div>
+                                </div>
+                                <div class="arrow-down">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="processors-container">
+                                    <div class="processors">
+                                        <div class="proc">P1</div>
+                                        <div class="proc">P2</div>
+                                        <div class="proc">P3</div>
+                                        <div class="proc">P4</div>
+                                    </div>
+                                    <span class="proc-label">Más Procesadores</span>
+                                </div>
+                            </div>
+                            <div class="scale-goal">
+                                <strong>Objetivo:</strong> Reducir el tiempo de ejecución
+                            </div>
+                        </div>
+                        
+                        <div class="scale-type weak">
+                            <div class="scale-header">
+                                <h3><i class="fas fa-expand"></i> Escalabilidad Débil</h3>
+                                <p class="scale-subtitle">Problema crece con procesadores</p>
+                            </div>
+                            <div class="scale-visual">
+                                <div class="problem-container">
+                                    <div class="problem-size growing">
+                                        <i class="fas fa-puzzle-piece"></i>
+                                        <i class="fas fa-puzzle-piece"></i>
+                                        <i class="fas fa-puzzle-piece"></i>
+                                        <span>Problema Creciente</span>
+                                    </div>
+                                </div>
+                                <div class="arrow-down">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="processors-container">
+                                    <div class="processors">
+                                        <div class="proc">P1</div>
+                                        <div class="proc">P2</div>
+                                        <div class="proc">P3</div>
+                                        <div class="proc">P4</div>
+                                    </div>
+                                    <span class="proc-label">Más Procesadores</span>
+                                </div>
+                            </div>
+                            <div class="scale-goal">
+                                <strong>Objetivo:</strong> Mantener el tiempo constante
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 14D: Ley de Amdahl -->
+        <section class="slide" id="slide-14d">
+            <div class="slide-content">
+                <h1>Ley de Amdahl</h1>
+                <div class="metric-detail">
+                    <div class="amdahl-intro">
+                        <p class="lead">La Ley de Amdahl establece el límite teórico del speedup que se puede obtener al paralelizar un programa.</p>
+                    </div>
+                    
+                    <div class="amdahl-formula-section">
+                        <div class="formula-box">
+                            <span class="formula-text">S = 1 / (f + (1-f)/p)</span>
+                            <div class="formula-explanation">
+                                <p><strong>f</strong> = fracción secuencial del programa</p>
+                                <p><strong>p</strong> = número de procesadores</p>
+                                <p><strong>S</strong> = speedup máximo teórico</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="amdahl-visualization">
+                        <h3>Impacto de la Fracción Secuencial</h3>
+                        <svg width="100%" height="250" viewBox="0 0 500 250">
+                            <!-- Ejes -->
+                            <line x1="50" y1="200" x2="450" y2="200" stroke="#4a5568" stroke-width="2"/>
+                            <line x1="50" y1="200" x2="50" y2="50" stroke="#4a5568" stroke-width="2"/>
+                            
+                            <!-- Curvas para diferentes valores de f -->
+                            <!-- f = 5% -->
+                            <path d="M 50 200 Q 150 120 250 90 Q 350 75 450 70" stroke="#38a169" stroke-width="3" fill="none"/>
+                            <text x="380" y="85" fill="#38a169" font-size="12" font-weight="bold">f = 5%</text>
+                            
+                            <!-- f = 10% -->
+                            <path d="M 50 200 Q 150 140 250 120 Q 350 110 450 105" stroke="#667eea" stroke-width="3" fill="none"/>
+                            <text x="380" y="120" fill="#667eea" font-size="12" font-weight="bold">f = 10%</text>
+                            
+                            <!-- f = 25% -->
+                            <path d="M 50 200 Q 150 170 250 160 Q 350 155 450 152" stroke="#f56565" stroke-width="3" fill="none"/>
+                            <text x="380" y="165" fill="#f56565" font-size="12" font-weight="bold">f = 25%</text>
+                            
+                            <!-- Etiquetas -->
+                            <text x="250" y="230" text-anchor="middle" font-size="14">Número de Procesadores</text>
+                            <text x="25" y="125" text-anchor="middle" font-size="14" transform="rotate(-90 25 125)">Speedup</text>
+                            
+                            <!-- Marcas -->
+                            <text x="100" y="215" text-anchor="middle" font-size="10">2</text>
+                            <text x="200" y="215" text-anchor="middle" font-size="10">8</text>
+                            <text x="300" y="215" text-anchor="middle" font-size="10">32</text>
+                            <text x="400" y="215" text-anchor="middle" font-size="10">128</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="amdahl-insights">
+                        <div class="insight-grid">
+                            <div class="insight-box critical">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <h4>Insight Crítico</h4>
+                                <p>La parte secuencial limita el speedup máximo</p>
+                                <div class="example">
+                                    <strong>Ejemplo:</strong> Si f = 10%, speedup máximo = 10x
+                                </div>
+                            </div>
+                            <div class="insight-box practical">
+                                <i class="fas fa-lightbulb"></i>
+                                <h4>Implicación Práctica</h4>
+                                <p>Optimizar la parte secuencial es más importante que agregar procesadores</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 3: MODELOS DE PROGRAMACIÓN PARALELA -->
+        
+        <!-- Slide 15: Introducción al Capítulo 3 -->
+        <section class="slide" id="slide-15">
+            <div class="slide-content">
+                <div class="chapter-header">
+                    <h1>Capítulo 3</h1>
+                    <h2>Modelos de Programación Paralela</h2>
+                </div>
+                <div class="chapter-overview">
+                    <div class="overview-item">
+                        <div class="overview-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Paradigmas de Programación</h3>
+                        <p>Memoria compartida, paso de mensajes, híbridos</p>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Herramientas y APIs</h3>
+                        <p>OpenMP, MPI, CUDA, OpenCL</p>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Aplicaciones Prácticas</h3>
+                        <p>Casos de uso y ejemplos reales</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 16: Memoria Compartida - OpenMP -->
+        <section class="slide" id="slide-16">
+            <div class="slide-content">
+                <h1>Programación con Memoria Compartida: OpenMP</h1>
+                <div class="openmp-content">
+                    <div class="openmp-intro">
+                        <div class="logo-section">
+                            <div class="openmp-logo">
+                                <i class="fas fa-share-alt"></i>
+                                <h3>OpenMP</h3>
+                            </div>
+                            <p><strong>Open Multi-Processing:</strong> API para programación paralela en memoria compartida</p>
+                        </div>
+                        
+                        <div class="features">
+                            <h4>Características principales:</h4>
+                            <ul>
+                                <li>Directivas de compilador (#pragma)</li>
+                                <li>Paralelización incremental</li>
+                                <li>Soporte para C/C++ y Fortran</li>
+                                <li>Gestión automática de hilos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="code-examples">
+                        <div class="code-example">
+                            <h4>Ejemplo 1: Bucle paralelo básico</h4>
+                            <div class="code-block">
+                                <pre><code>import multiprocessing as mp
+import numpy as np
+
+def multiply_chunk(chunk):
+    return chunk * 2
+
+# Paralelización con multiprocessing
+array = np.array(range(N))
+with mp.Pool() as pool:
+    chunks = np.array_split(array, mp.cpu_count())
+    results = pool.map(multiply_chunk, chunks)
+    array = np.concatenate(results)</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="code-example">
+                            <h4>Ejemplo 2: Reducción paralela</h4>
+                            <div class="code-block">
+                                <pre><code>import multiprocessing as mp
+import numpy as np
+
+def sum_chunk(chunk):
+    return np.sum(chunk)
+
+# Reducción paralela
+array = np.array(range(N))
+with mp.Pool() as pool:
+    chunks = np.array_split(array, mp.cpu_count())
+    partial_sums = pool.map(sum_chunk, chunks)
+    total_sum = sum(partial_sums)</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="code-example">
+                            <h4>Ejemplo 3: Secciones paralelas</h4>
+                            <div class="code-block">
+                                <pre><code>import threading
+
+def task_A():
+    # Tarea A
+    pass
+
+def task_B():
+    # Tarea B
+    pass
+
+def task_C():
+    # Tarea C
+    pass
+
+# Ejecutar tareas en paralelo
+threads = []
+for task in [task_A, task_B, task_C]:
+    thread = threading.Thread(target=task)
+    threads.append(thread)
+    thread.start()
+
+# Esperar a que terminen todas las tareas
+for thread in threads:
+    thread.join()</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="openmp-benefits">
+                        <div class="benefit-card">
+                            <i class="fas fa-rocket"></i>
+                            <h4>Fácil de usar</h4>
+                            <p>Paralelización con pocas líneas de código</p>
+                        </div>
+                        <div class="benefit-card">
+                            <i class="fas fa-cogs"></i>
+                            <h4>Portable</h4>
+                            <p>Funciona en múltiples plataformas</p>
+                        </div>
+                        <div class="benefit-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Escalable</h4>
+                            <p>Se adapta al número de cores disponibles</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 17: Paso de Mensajes - MPI -->
+        <section class="slide" id="slide-17">
+            <div class="slide-content">
+                <h1>Programación con Paso de Mensajes: MPI</h1>
+                <div class="mpi-content">
+                    <div class="mpi-intro">
+                        <div class="logo-section">
+                            <div class="mpi-logo">
+                                <i class="fas fa-network-wired"></i>
+                                <h3>MPI</h3>
+                            </div>
+                            <p><strong>Message Passing Interface:</strong> Estándar para comunicación entre procesos distribuidos</p>
+                        </div>
+                        
+                        <div class="mpi-model">
+                            <h4>Modelo de Programación:</h4>
+                            <div class="process-diagram">
+                                <div class="process">
+                                    <div class="process-box">
+                                        <i class="fas fa-microchip"></i>
+                                        <span>Proceso 0</span>
+                                    </div>
+                                    <div class="memory">Memoria Local</div>
+                                </div>
+                                <div class="communication">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <span>Mensajes</span>
+                                </div>
+                                <div class="process">
+                                    <div class="process-box">
+                                        <i class="fas fa-microchip"></i>
+                                        <span>Proceso 1</span>
+                                    </div>
+                                    <div class="memory">Memoria Local</div>
+                                </div>
+                                <div class="communication">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <span>Mensajes</span>
+                                </div>
+                                <div class="process">
+                                    <div class="process-box">
+                                        <i class="fas fa-microchip"></i>
+                                        <span>Proceso N</span>
+                                    </div>
+                                    <div class="memory">Memoria Local</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mpi-operations">
+                        <div class="operation-category">
+                            <h4>Comunicación Punto a Punto</h4>
+                            <div class="operations">
+                                <div class="op">
+                                    <strong>MPI_Send:</strong> Enviar mensaje
+                                </div>
+                                <div class="op">
+                                    <strong>MPI_Recv:</strong> Recibir mensaje
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="operation-category">
+                            <h4>Comunicación Colectiva</h4>
+                            <div class="operations">
+                                <div class="op">
+                                    <strong>MPI_Bcast:</strong> Difusión (broadcast)
+                                </div>
+                                <div class="op">
+                                    <strong>MPI_Reduce:</strong> Reducción
+                                </div>
+                                <div class="op">
+                                    <strong>MPI_Scatter:</strong> Distribución
+                                </div>
+                                <div class="op">
+                                    <strong>MPI_Gather:</strong> Recolección
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mpi-example">
+                        <h4>Ejemplo: Hello World en MPI</h4>
+                        <div class="code-block">
+                            <pre><code>from mpi4py import MPI
+
+# Inicializar MPI
+comm = MPI.COMM_WORLD
+rank = comm.Get_rank()
+size = comm.Get_size()
+
+print(f"Hello from process {rank} of {size}")
+
+# MPI se finaliza automáticamente en Python</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 18: Programación en GPU - CUDA -->
+        <section class="slide" id="slide-18">
+            <div class="slide-content">
+                <h1>Programación en GPU: CUDA</h1>
+                <div class="cuda-content">
+                    <div class="cuda-intro">
+                        <div class="gpu-architecture">
+                            <h3>Arquitectura GPU vs CPU</h3>
+                            <div class="arch-comparison">
+                                <div class="cpu-arch">
+                                    <h4>CPU</h4>
+                                    <div class="cpu-diagram">
+                                        <div class="core large">Core 1</div>
+                                        <div class="core large">Core 2</div>
+                                        <div class="core large">Core 3</div>
+                                        <div class="core large">Core 4</div>
+                                        <div class="cache">Cache Grande</div>
+                                    </div>
+                                    <p>Pocos cores potentes</p>
+                                </div>
+                                <div class="gpu-arch">
+                                    <h4>GPU</h4>
+                                    <div class="gpu-diagram">
+                                        <div class="sm">
+                                            <div class="core small"></div>
+                                            <div class="core small"></div>
+                                            <div class="core small"></div>
+                                            <div class="core small"></div>
+                                        </div>
+                                        <div class="sm">
+                                            <div class="core small"></div>
+                                            <div class="core small"></div>
+                                            <div class="core small"></div>
+                                            <div class="core small"></div>
+                                        </div>
+                                        <div class="sm">
+                                            <div class="core small"></div>
+                                            <div class="core small"></div>
+                                            <div class="core small"></div>
+                                            <div class="core small"></div>
+                                        </div>
+                                        <div class="more-cores">...</div>
+                                    </div>
+                                    <p>Miles de cores simples</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cuda-model">
+                        <h3>Modelo de Programación CUDA</h3>
+                        <div class="cuda-hierarchy">
+                            <div class="hierarchy-level">
+                                <h4>Grid</h4>
+                                <div class="grid-visual">
+                                    <div class="block">Block (0,0)</div>
+                                    <div class="block">Block (1,0)</div>
+                                    <div class="block">Block (0,1)</div>
+                                    <div class="block">Block (1,1)</div>
+                                </div>
+                            </div>
+                            <div class="hierarchy-level">
+                                <h4>Block</h4>
+                                <div class="block-visual">
+                                    <div class="thread">T(0,0)</div>
+                                    <div class="thread">T(1,0)</div>
+                                    <div class="thread">T(2,0)</div>
+                                    <div class="thread">T(0,1)</div>
+                                    <div class="thread">T(1,1)</div>
+                                    <div class="thread">T(2,1)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cuda-example">
+                        <h4>Ejemplo: Suma de vectores en CUDA</h4>
+                        <div class="code-block">
+                            <pre><code>import cupy as cp
+
+# Definir kernel CUDA en Python
+vector_add_kernel = cp.RawKernel(r'''
+extern "C" __global__
+void vector_add(const float* A, const float* B, float* C, int N) {
+    int i = blockDim.x * blockIdx.x + threadIdx.x;
+    if (i < N) {
+        C[i] = A[i] + B[i];
+    }
+}
+''', 'vector_add')
+
+# Usar el kernel
+N = 1000000
+A = cp.random.random(N, dtype=cp.float32)
+B = cp.random.random(N, dtype=cp.float32)
+C = cp.zeros(N, dtype=cp.float32)
+
+# Configurar grid y bloques
+threads_per_block = 256
+blocks_per_grid = (N + threads_per_block - 1) // threads_per_block
+
+# Ejecutar kernel
+vector_add_kernel((blocks_per_grid,), (threads_per_block,), (A, B, C, N))
+
+# Alternativa más simple con CuPy
+# C = A + B  # CuPy maneja automáticamente la paralelización GPU</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="cuda-benefits">
+                        <div class="benefit">
+                            <i class="fas fa-bolt"></i>
+                            <h4>Alto Rendimiento</h4>
+                            <p>Miles de hilos ejecutándose en paralelo</p>
+                        </div>
+                        <div class="benefit">
+                            <i class="fas fa-chart-bar"></i>
+                            <h4>Ideal para Datos</h4>
+                            <p>Excelente para operaciones SIMD</p>
+                        </div>
+                        <div class="benefit">
+                            <i class="fas fa-brain"></i>
+                            <h4>Machine Learning</h4>
+                            <p>Aceleración de algoritmos de IA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 19: Aplicaciones Prácticas -->
+        <section class="slide" id="slide-19">
+            <div class="slide-content">
+                <h1>Aplicaciones Prácticas de la Computación Paralela</h1>
+                <div class="applications-grid">
+                    <div class="app-category">
+                        <div class="category-header">
+                            <i class="fas fa-flask"></i>
+                            <h3>Ciencias e Investigación</h3>
+                        </div>
+                        <div class="applications">
+                            <div class="app-item">
+                                <div class="app-icon">🧬</div>
+                                <h4>Bioinformática</h4>
+                                <p>Análisis de secuencias de ADN, plegamiento de proteínas</p>
+                                <div class="tech-stack">OpenMP, MPI</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon">🌡️</div>
+                                <h4>Simulación Climática</h4>
+                                <p>Modelos meteorológicos, predicción del cambio climático</p>
+                                <div class="tech-stack">MPI, Fortran</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon">⚛️</div>
+                                <h4>Física de Partículas</h4>
+                                <p>Simulaciones del CERN, análisis de colisiones</p>
+                                <div class="tech-stack">CUDA, OpenCL</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="app-category">
+                        <div class="category-header">
+                            <i class="fas fa-robot"></i>
+                            <h3>Inteligencia Artificial</h3>
+                        </div>
+                        <div class="applications">
+                            <div class="app-item">
+                                <div class="app-icon">🧠</div>
+                                <h4>Deep Learning</h4>
+                                <p>Entrenamiento de redes neuronales profundas</p>
+                                <div class="tech-stack">CUDA, cuDNN</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon">👁️</div>
+                                <h4>Visión Computacional</h4>
+                                <p>Reconocimiento de imágenes, detección de objetos</p>
+                                <div class="tech-stack">OpenCV, CUDA</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon">🗣️</div>
+                                <h4>Procesamiento de Lenguaje</h4>
+                                <p>Traducción automática, análisis de sentimientos</p>
+                                <div class="tech-stack">TensorFlow, PyTorch</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="app-category">
+                        <div class="category-header">
+                            <i class="fas fa-industry"></i>
+                            <h3>Industria y Finanzas</h3>
+                        </div>
+                        <div class="applications">
+                            <div class="app-item">
+                                <div class="app-icon">💰</div>
+                                <h4>Trading Algorítmico</h4>
+                                <p>Análisis de mercados en tiempo real</p>
+                                <div class="tech-stack">C++, OpenMP</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon">🏭</div>
+                                <h4>Simulación CFD</h4>
+                                <p>Dinámica de fluidos computacional</p>
+                                <div class="tech-stack">MPI, ANSYS</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon">🎮</div>
+                                <h4>Videojuegos</h4>
+                                <p>Física, renderizado, IA de NPCs</p>
+                                <div class="tech-stack">CUDA, DirectX</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="app-category">
+                        <div class="category-header">
+                            <i class="fas fa-database"></i>
+                            <h3>Big Data y Analytics</h3>
+                        </div>
+                        <div class="applications">
+                            <div class="app-item">
+                                <div class="app-icon">📊</div>
+                                <h4>Análisis Masivo</h4>
+                                <p>Procesamiento de petabytes de datos</p>
+                                <div class="tech-stack">Spark, Hadoop</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon">🔍</div>
+                                <h4>Búsqueda Web</h4>
+                                <p>Indexación y ranking de páginas web</p>
+                                <div class="tech-stack">MapReduce, MPI</div>
+                            </div>
+                            <div class="app-item">
+                                <div class="app-icon">📈</div>
+                                <h4>Análisis Predictivo</h4>
+                                <p>Modelos de machine learning a gran escala</p>
+                                <div class="tech-stack">Dask, Ray</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="performance-impact">
+                    <h3>Impacto en el Rendimiento</h3>
+                    <div class="impact-stats">
+                        <div class="stat">
+                            <div class="stat-number">1000x</div>
+                            <div class="stat-label">Aceleración típica en GPU</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">80%</div>
+                            <div class="stat-label">Reducción en tiempo de cómputo</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">$M</div>
+                            <div class="stat-label">Ahorros en costos operativos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 20: Librerías de Python para Programación Paralela -->
+        <section class="slide" id="slide-20">
+            <div class="slide-content">
+                <h1>Librerías de Python para Programación Paralela</h1>
+                <p class="intro-text">Herramientas esenciales utilizadas en nuestros Jupyter Notebooks</p>
+                
+                <div class="libraries-grid">
+                    <div class="library-category">
+                        <h3><i class="fas fa-cogs"></i> Paralelización Básica</h3>
+                        <div class="library-items">
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>multiprocessing</h4>
+                                    <span class="library-badge core">Core</span>
+                                </div>
+                                <p>Librería estándar de Python para crear procesos paralelos. Permite ejecutar múltiples procesos simultáneamente, ideal para tareas CPU-intensivas.</p>
+                                <div class="library-features">
+                                    <span class="feature">Process Pool</span>
+                                    <span class="feature">Shared Memory</span>
+                                    <span class="feature">Queue Communication</span>
+                                </div>
+                            </div>
+                            
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>concurrent.futures</h4>
+                                    <span class="library-badge core">Core</span>
+                                </div>
+                                <p>Interfaz de alto nivel para ejecutar tareas asíncronas. Proporciona ThreadPoolExecutor y ProcessPoolExecutor para diferentes tipos de paralelización.</p>
+                                <div class="library-features">
+                                    <span class="feature">Thread Pool</span>
+                                    <span class="feature">Process Pool</span>
+                                    <span class="feature">Future Objects</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="library-category">
+                        <h3><i class="fas fa-chart-line"></i> Computación Científica</h3>
+                        <div class="library-items">
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>NumPy</h4>
+                                    <span class="library-badge essential">Essential</span>
+                                </div>
+                                <p>Base fundamental para computación científica. Operaciones vectorizadas automáticamente optimizadas y soporte para álgebra lineal paralela.</p>
+                                <div class="library-features">
+                                    <span class="feature">Vectorización</span>
+                                    <span class="feature">BLAS/LAPACK</span>
+                                    <span class="feature">Broadcasting</span>
+                                </div>
+                            </div>
+                            
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>Pandas</h4>
+                                    <span class="library-badge essential">Essential</span>
+                                </div>
+                                <p>Manipulación y análisis de datos. Operaciones optimizadas en DataFrames con soporte para procesamiento paralelo en operaciones groupby y apply.</p>
+                                <div class="library-features">
+                                    <span class="feature">DataFrame</span>
+                                    <span class="feature">GroupBy Parallel</span>
+                                    <span class="feature">I/O Optimizado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="library-category">
+                        <h3><i class="fas fa-robot"></i> Machine Learning</h3>
+                        <div class="library-items">
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>scikit-learn</h4>
+                                    <span class="library-badge ml">ML</span>
+                                </div>
+                                <p>Algoritmos de machine learning con soporte nativo para paralelización. Parámetro n_jobs para controlar el número de procesos paralelos.</p>
+                                <div class="library-features">
+                                    <span class="feature">n_jobs Parameter</span>
+                                    <span class="feature">Cross-validation</span>
+                                    <span class="feature">Grid Search</span>
+                                </div>
+                            </div>
+                            
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>joblib</h4>
+                                    <span class="library-badge performance">Performance</span>
+                                </div>
+                                <p>Paralelización eficiente para NumPy arrays. Backend de scikit-learn para operaciones paralelas, optimizado para arrays grandes.</p>
+                                <div class="library-features">
+                                    <span class="feature">Memory Mapping</span>
+                                    <span class="feature">Caching</span>
+                                    <span class="feature">Parallel Backend</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 21: Librerías Avanzadas y Especializadas -->
+        <section class="slide" id="slide-21">
+            <div class="slide-content">
+                <h1>Librerías Avanzadas y Especializadas</h1>
+                
+                <div class="advanced-libraries-grid">
+                    <div class="library-category">
+                        <h3><i class="fas fa-server"></i> Computación Distribuida</h3>
+                        <div class="library-items">
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>Dask</h4>
+                                    <span class="library-badge distributed">Distributed</span>
+                                </div>
+                                <p>Computación paralela escalable para analytics. Extiende NumPy, Pandas y scikit-learn a clusters de múltiples máquinas.</p>
+                                <div class="library-features">
+                                    <span class="feature">Lazy Evaluation</span>
+                                    <span class="feature">Task Graphs</span>
+                                    <span class="feature">Cluster Computing</span>
+                                </div>
+                                <div class="library-example">
+                                    <code>dask.dataframe.read_csv('*.csv').groupby('column').mean().compute()</code>
+                                </div>
+                            </div>
+                            
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>Ray</h4>
+                                    <span class="library-badge distributed">Distributed</span>
+                                </div>
+                                <p>Framework para aplicaciones distribuidas. Ideal para machine learning distribuido y simulaciones a gran escala.</p>
+                                <div class="library-features">
+                                    <span class="feature">Actor Model</span>
+                                    <span class="feature">Distributed ML</span>
+                                    <span class="feature">Auto-scaling</span>
+                                </div>
+                                <div class="library-example">
+                                    <code>@ray.remote<br>def parallel_task(data): return process(data)</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="library-category">
+                        <h3><i class="fas fa-microchip"></i> Aceleración GPU</h3>
+                        <div class="library-items">
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>CuPy</h4>
+                                    <span class="library-badge gpu">GPU</span>
+                                </div>
+                                <p>NumPy-compatible para GPU NVIDIA. Acelera operaciones matemáticas usando CUDA con API idéntica a NumPy.</p>
+                                <div class="library-features">
+                                    <span class="feature">CUDA Kernels</span>
+                                    <span class="feature">NumPy Compatible</span>
+                                    <span class="feature">Memory Pool</span>
+                                </div>
+                                <div class="library-example">
+                                    <code>import cupy as cp<br>gpu_array = cp.array([1, 2, 3])</code>
+                                </div>
+                            </div>
+                            
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>Numba</h4>
+                                    <span class="library-badge jit">JIT</span>
+                                </div>
+                                <p>Compilador JIT para Python. Acelera funciones numéricas con decoradores simples, soporte para CPU y GPU.</p>
+                                <div class="library-features">
+                                    <span class="feature">@jit Decorator</span>
+                                    <span class="feature">CUDA Support</span>
+                                    <span class="feature">Parallel Loops</span>
+                                </div>
+                                <div class="library-example">
+                                    <code>@numba.jit(parallel=True)<br>def fast_function(array): ...</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="library-category">
+                        <h3><i class="fas fa-chart-bar"></i> Monitoreo y Visualización</h3>
+                        <div class="library-items">
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>psutil</h4>
+                                    <span class="library-badge monitoring">Monitoring</span>
+                                </div>
+                                <p>Información del sistema y procesos. Monitorea CPU, memoria, disco y red en tiempo real para análisis de rendimiento.</p>
+                                <div class="library-features">
+                                    <span class="feature">System Info</span>
+                                    <span class="feature">Process Monitor</span>
+                                    <span class="feature">Resource Usage</span>
+                                </div>
+                            </div>
+                            
+                            <div class="library-item">
+                                <div class="library-header">
+                                    <h4>Matplotlib + Seaborn</h4>
+                                    <span class="library-badge visualization">Visualization</span>
+                                </div>
+                                <p>Visualización de resultados de rendimiento. Gráficos de speedup, eficiencia y comparaciones de tiempo de ejecución.</p>
+                                <div class="library-features">
+                                    <span class="feature">Performance Plots</span>
+                                    <span class="feature">Statistical Viz</span>
+                                    <span class="feature">Interactive Charts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="implementation-tips">
+                    <h3><i class="fas fa-lightbulb"></i> Tips de Implementación</h3>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <h4>Elección de Librería</h4>
+                            <p>• <strong>CPU-bound:</strong> multiprocessing, joblib<br>
+                               • <strong>I/O-bound:</strong> concurrent.futures (threads)<br>
+                               • <strong>Big Data:</strong> Dask, Ray<br>
+                               • <strong>GPU:</strong> CuPy, Numba</p>
+                        </div>
+                        <div class="tip-item">
+                            <h4>Mejores Prácticas</h4>
+                            <p>• Medir antes de optimizar<br>
+                               • Considerar overhead de paralelización<br>
+                               • Usar profiling para identificar cuellos de botella<br>
+                               • Balancear carga de trabajo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 22: Conclusiones y Futuro -->
+        <section class="slide" id="slide-22">
+            <div class="slide-content">
+                <h1>Conclusiones y Futuro de la Computación Paralela</h1>
+                <div class="conclusions-content">
+                    <div class="key-takeaways">
+                        <h3>Puntos Clave</h3>
+                        <div class="takeaway-grid">
+                            <div class="takeaway">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Necesidad Imperativa</h4>
+                                <p>La computación paralela es esencial para abordar problemas complejos del mundo real</p>
+                            </div>
+                            <div class="takeaway">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Diversidad de Enfoques</h4>
+                                <p>Múltiples paradigmas y herramientas para diferentes tipos de problemas</p>
+                            </div>
+                            <div class="takeaway">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Consideraciones de Diseño</h4>
+                                <p>Balance entre rendimiento, escalabilidad y complejidad de programación</p>
+                            </div>
+                            <div class="takeaway">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Impacto Transformador</h4>
+                                <p>Revoluciona campos desde la ciencia hasta la industria del entretenimiento</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="future-trends">
+                        <h3>Tendencias Futuras</h3>
+                        <div class="trends-timeline">
+                            <div class="trend-item">
+                                <div class="trend-year">2024-2025</div>
+                                <div class="trend-content">
+                                    <h4>Computación Cuántica</h4>
+                                    <p>Primeras aplicaciones comerciales de algoritmos cuánticos</p>
+                                </div>
+                            </div>
+                            <div class="trend-item">
+                                <div class="trend-year">2025-2027</div>
+                                <div class="trend-content">
+                                    <h4>Computación Neuromórfica</h4>
+                                    <p>Chips que imitan el funcionamiento del cerebro humano</p>
+                                </div>
+                            </div>
+                            <div class="trend-item">
+                                <div class="trend-year">2027-2030</div>
+                                <div class="trend-content">
+                                    <h4>Computación Óptica</h4>
+                                    <p>Procesamiento a la velocidad de la luz</p>
+                                </div>
+                            </div>
+                            <div class="trend-item">
+                                <div class="trend-year">2030+</div>
+                                <div class="trend-content">
+                                    <h4>Computación Molecular</h4>
+                                    <p>Cómputo a nivel molecular y atómico</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenges-opportunities">
+                        <div class="challenges">
+                            <h4>Desafíos Actuales</h4>
+                            <ul>
+                                <li>Complejidad de programación</li>
+                                <li>Debugging y testing</li>
+                                <li>Consumo energético</li>
+                                <li>Escalabilidad de algoritmos</li>
+                                <li>Formación de desarrolladores</li>
+                            </ul>
+                        </div>
+                        <div class="opportunities">
+                            <h4>Oportunidades</h4>
+                            <ul>
+                                <li>Herramientas más intuitivas</li>
+                                <li>Automatización de paralelización</li>
+                                <li>Nuevas arquitecturas</li>
+                                <li>Aplicaciones emergentes</li>
+                                <li>Democratización del acceso</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="final-message">
+                        <div class="message-box">
+                            <i class="fas fa-rocket"></i>
+                            <h3>El Futuro es Paralelo</h3>
+                            <p>La computación paralela no es solo una tecnología, es la base sobre la cual construiremos las soluciones del mañana. Desde la inteligencia artificial hasta la simulación cuántica, el paralelismo será el motor que impulse la próxima revolución tecnológica.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Indicadores de slide -->
+    <div class="slide-indicators">
+        <div class="slide-indicator active" onclick="goToSlide(1)"></div>
+        <div class="slide-indicator" onclick="goToSlide(2)"></div>
+        <div class="slide-indicator" onclick="goToSlide(3)"></div>
+        <div class="slide-indicator" onclick="goToSlide(4)"></div>
+        <div class="slide-indicator" onclick="goToSlide(5)"></div>
+        <div class="slide-indicator" onclick="goToSlide(6)"></div>
+        <div class="slide-indicator" onclick="goToSlide(7)"></div>
+        <div class="slide-indicator" onclick="goToSlide(8)"></div>
+        <div class="slide-indicator" onclick="goToSlide(9)"></div>
+        <div class="slide-indicator" onclick="goToSlide(10)"></div>
+        <div class="slide-indicator" onclick="goToSlide(11)"></div>
+        <div class="slide-indicator" onclick="goToSlide(12)"></div>
+        <div class="slide-indicator" onclick="goToSlide(13)"></div>
+        <div class="slide-indicator" onclick="goToSlide(14)"></div>
+        <div class="slide-indicator" onclick="goToSlide(15)"></div>
+        <div class="slide-indicator" onclick="goToSlide(16)"></div>
+        <div class="slide-indicator" onclick="goToSlide(17)"></div>
+        <div class="slide-indicator" onclick="goToSlide(18)"></div>
+        <div class="slide-indicator" onclick="goToSlide(19)"></div>
+        <div class="slide-indicator" onclick="goToSlide(20)"></div>
+        <div class="slide-indicator" onclick="goToSlide(21)"></div>
+        <div class="slide-indicator" onclick="goToSlide(22)"></div>
+        <div class="slide-indicator" onclick="goToSlide(23)"></div>
+        <div class="slide-indicator" onclick="goToSlide(24)"></div>
+        <div class="slide-indicator" onclick="goToSlide(25)"></div>
+        <div class="slide-indicator" onclick="goToSlide(26)"></div>
+        <div class="slide-indicator" onclick="goToSlide(27)"></div>
+        <div class="slide-indicator" onclick="goToSlide(28)"></div>
+        <div class="slide-indicator" onclick="goToSlide(29)"></div>
+        <div class="slide-indicator" onclick="goToSlide(30)"></div>
+        <div class="slide-indicator" onclick="goToSlide(31)"></div>
+    </div>
+
+    <!-- Navegación -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" title="Anterior">‹</button>
+        <span id="slideCounter">1 / 31</span>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)" title="Siguiente">›</button>
+        <button class="nav-btn" onclick="toggleFullscreen()" title="Pantalla completa">⛶</button>
+    </div>
+
+    <!-- Indicadores de progreso -->
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
